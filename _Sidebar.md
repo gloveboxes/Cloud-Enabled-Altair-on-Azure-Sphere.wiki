@@ -13,4 +13,11 @@
 - [13 How: Create IoT Central Properties](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/13-how-create-iot-central-properties)
 - [14 Exercise: IoT Central Properties](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/14-exercise-iot-central-properties)
 - [15 How: Deploy altair realtime apps](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/15-how-deploy-altair-realtime-apps)
-- [16 Exercise deploy altair realtime apps]
+- [16 Exercise: Deploy altair realtime apps](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/16-exercise-deploy-altair-realtime-apps)
+- [17 How: Deploy altair web terminal](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/17-how-deploy-altair-web-terminal)
+- [18 Exercise: Deploy altair web terminal](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/18-exercise-deploy-altair-web-terminal)
+- [19 How: Deploy private MQTT broker](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/19-how-deploy-private-mqtt-broker)
+- [20 Exercise: Deploy private mqtt broker](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/20-exercise-deploy-private-mqtt-broker)
+- [21 How: Getting started with the Altair](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/21-how-getting-started-with-altair)
+- [22 Exercise: Getting started with altair](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/22-exercise-getting-started-with-altair)
+- [23 summary](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/23-summary)
