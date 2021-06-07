@@ -10,13 +10,15 @@ There are three supported configurations for the Altair project on the Azure Sph
 
 Either an Avnet or Seeed Studio Azure Sphere.
 
-| Seeed Studio Azure Sphere Developer Kit     | Avnet Azure Sphere Starter Kit      |
+| Seeed Studio Azure Sphere Developer Kit     | Avnet Azure Sphere Starter Kit Rev 1     |
 |----------------|---------------|
 | ![Seeed Studio Azure Sphere](media/seeed-studio-azure-sphere-rdb.jpg) | ![Avnet Azure Sphere](media/avnet-azure-sphere.jpg) |
 
 ### Altair MikroE Click panel
 
-An Avnet Azure Sphere with the Mikroe 4x4 key click and 8x8 R Click LED matrix display.
+An Avnet Azure Sphere Starter Kit Rev 1 with the Mikroe 4x4 key click and 8x8 R Click LED matrix display.
+
+> IMPORTANT: This Click board configuration is only compatible with the Avnet Azure Sphere V1 board. The Click board solution for Avnet Azure Sphere Starter Kits Rev 1 and Rev 2 will be available shortly.
 
 ![Avnet Azure Sphere with Mikroe Click panel ](media/avnet-click.jpg)
 
