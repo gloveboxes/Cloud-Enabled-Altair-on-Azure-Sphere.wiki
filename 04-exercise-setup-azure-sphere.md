@@ -142,7 +142,7 @@ The Peacock extension allows you to change the color of your Visual Studio Code 
 > [!NOTE]
 > Clone the *Azure Sphere Developer Learning Path* to a directory close to the root directory on your computer. For example, **c:\lab**, or **~/**. The reason is that the Azure Sphere build process uses CMake which can struggle with long path and directory names.
 
-```
+```bash
 git clone --recurse-submodules --depth 1 https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere.git
 ```
 
@@ -152,6 +152,6 @@ The Azure Sphere samples repository includes a tool required for listing Azure I
 
 Clone this repository into the same directory that you cloned the Azure Sphere Developer Learning Path into.
 
-```
+```bash
 git clone --depth 1 https://github.com/Azure/azure-sphere-samples.git
 ```
