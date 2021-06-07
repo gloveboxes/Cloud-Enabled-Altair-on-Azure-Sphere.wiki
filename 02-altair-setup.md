@@ -41,7 +41,7 @@ Pin No. | Function | MT3620 Pin | MT3620 Pin Function | Description
 6 | MR | H4/P10 | GPIO39 | Active low master rest of shift registers that control the LEDs
 7 | CLK | H4/P7 | SCLK1 | Clock input
 8 | LED Store | H4/P8 | GPIO36 | Clocks data from the shift registers into the storage registers that control the LEDs
-9 | LED Output Enable | H4/P6 | GPIO38 | Active low output enable for the shift registers that control the LEDs 
+9 | LED Output Enable | H4/P6 | GPIO38 | Active low output enable for the shift registers that control the LEDs
 10 | VCC | H3/P3 | 3.3v | +3.3V
 11 | GND | H3/P2 | GND | Ground
 
@@ -56,7 +56,7 @@ Pin No. | Function | Click Pin | MT3620 Pin Function | Description
 6 | MR | CLICK 1: PWM | GPIO0 | Active low master rest of shift registers that control the LEDs
 7 | CLK | CLICK 1: SCK | SCLK1 | Clock input
 8 | LED Store | CLICK 1: INT | GPIO2 | Clocks data from the shift registers into the storage registers that control the LEDs
-9 | LED Output Enable | CLICK 1: RX | GPIO28 | Active low output enable for the shift registers that control the LEDs 
+9 | LED Output Enable | CLICK 1: RX | GPIO28 | Active low output enable for the shift registers that control the LEDs
 10 | VCC | CLICK 1: 3.3 | 3.3v | +3.3V
 11 | GND | CLICK 1: GND | GND | Ground
 
