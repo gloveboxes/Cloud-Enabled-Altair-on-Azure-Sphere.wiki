@@ -12,3 +12,5 @@
 - [12 Exercise: Deploy Altair on Azure Sphere](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/12-exercise-deploy-altair-on-azure-sphere)
 - [13 How: Create IoT Central Properties](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/13-how-create-iot-central-properties)
 - [14 Exercise: IoT Central Properties](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/14-exercise-iot-central-properties)
+- [15 How: Deploy altair realtime apps](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/15-how-deploy-altair-realtime-apps)
+- [16 Exercise deploy altair realtime apps]
