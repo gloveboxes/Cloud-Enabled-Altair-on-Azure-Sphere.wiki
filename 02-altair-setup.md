@@ -30,7 +30,7 @@ The Seeed Studio or Avnet with the Altair Front Panel. See Front Panel wiring se
 
 #### Front panel wiring
 
-##### Seeed Studio Azure Sphere
+##### Seeed Studio Azure Sphere development Kit
 
 Pin No. | Function | MT3620 Pin | MT3620 Pin Function | Description
 --------|----------|------------|---------------------|------------
@@ -45,7 +45,7 @@ Pin No. | Function | MT3620 Pin | MT3620 Pin Function | Description
 10 | VCC | H3/P3 | 3.3v | +3.3V
 11 | GND | H3/P2 | GND | Ground
 
-##### Avnet Azure Sphere
+##### Avnet Azure Sphere Starter Kit Rev 1 & 2
 
 Pin No. | Function | MT3620 Pin | MT3620 Pin Function | Description
 --------|----------|------------|---------------------|------------
