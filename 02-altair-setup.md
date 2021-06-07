@@ -47,7 +47,7 @@ Pin No. | Function | MT3620 Pin | MT3620 Pin Function | Description
 
 ##### Avnet Azure Sphere Starter Kit Rev 1 & 2
 
-Pin No. | Function | MT3620 Pin | MT3620 Pin Function | Description
+Pin No. | Function | Click Pin | MT3620 Pin Function | Description
 --------|----------|------------|---------------------|------------
 1 | Switches load | CLICK 1: AN | GPIO42 | Active low load switch data into shift registers
 2 | Switches Chip Select | CLICK 1: RST | GPIO16 | Switch 'chip select' - active low enable for shift registers that read switch states
