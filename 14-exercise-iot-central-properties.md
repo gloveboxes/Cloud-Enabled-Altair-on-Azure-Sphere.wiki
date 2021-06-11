@@ -12,24 +12,77 @@
 
 ## Customize the Altair on Azure Sphere template
 
-1. From the sidebar menu, select **Device templates**, then the **Altair on Azure Sphere** template
-1. Select **Customize** and update the **Altair on Azure Sphere** interface as follows:
+### Customize properties
 
-    :::image type="content" source="media/iot-central-template-customise.png" alt-text="The illustration shows how to customize a device template.":::
+1. From the sidebar menu, select **Device templates**, then the **Altair on Azure Sphere** template.
+
+1. Select **Customize**, and and expand the **Desired temperature** property. Update the property using the information from the table below and click **Save**.
+
+    > [!div class="mx-imgBorder"]
+    > ![The illustration shows how to customize a device template.](media/iot-central-template-customise.png)
+
+    <!-- :::image type="content" source="media/iot-central-template-customise.png" alt-text="The illustration shows how to customize a device template."::: -->
 
     | Display name     | Initial value      | Min value | Max value | True name | False name |
     |----------------|---------------|----------------|---------------|----------------|---------------|
     | Desired Temperature | 20 | -20 | 80 | n/a | n/a |
-    | Desired LED brightness | 2 | 0 | 15 | n/a | n/a |
+    | LED brightness | 2 | 0 | 15 | n/a | n/a |
     | CPU State | On | n/a | n/a | Running | Stopped |
     | Local Serial Port | Enabled | n/a | n/a | Enabled | Disabled |
 
-1. Select the **Overview** tab to view the device telemetry.
+1. Repeat for the **LED brightness**, **CPU State**, and **Local Serial Port** properties, be sure to **Save** your updates.
+
+### Add Properties view
+
+1. Click **Views** and select **Editing device and cloud data**.
+
+    > [!div class="mx-imgBorder"]
+    > ![The illustration shows how to add a property view.](media/iot-central-view-properties-create.png)
+
+    <!-- :::image type="content" source="media/iot-central-view-properties-create.png" alt-text="The illustration shows how to customize a device template."::: -->
+
+1. Name the properties form **Properties**.
+1. Expand **Properties**
+
+    > [!div class="mx-imgBorder"]
+    > ![The illustration shows how to expand properties.](media/iot-central-template-properties-properties.png)
+
+    <!-- :::image type="content" source="media/iot-central-template-properties-properties.png" alt-text="The illustration shows how to customize a device template."::: -->
+
+1. Select the following properties.
+    * CPU State
+    * Desired temperature
+    * LED Brightness
+    * Local serial output
+1. Click **Add section**
+1. Click **Save**
+
+    > [!div class="mx-imgBorder"]
+    > ![The illustration shows how to save a device template.](media/iot-central-template-properties.png)
+
+    <!-- :::image type="content" source="media/iot-central-template-properties.png" alt-text="The illustration shows how to customize a device template."::: -->
+
+### Publish template
+
+1. Finally, click **Publish** to publish the template into the IoT Central application.
+
+    > [!div class="mx-imgBorder"]
+    > ![The illustration shows how to publish a device template.](media/iot-central-template-publish.png)
+
+    <!-- :::image type="content" source="media/iot-central-template-publish.png" alt-text="The illustration shows how to customize a device template."::: -->
+
+## View your Altair on Azure Sphere device
+
+1. From the sidebar menu, select **Devices**, then the **Altair on Azure Sphere** template, and finally your device.
+
+1. Navigate the tabs to explore the device views.
+
+    > [!div class="mx-imgBorder"]
+    > ![The illustration shows the device tabs.](media/iot-central-device-tabs.png)
+
+    <!-- :::image type="content" source="media/iot-central-device-tabs.png" alt-text="The illustration shows how to display measurements."::: -->
 
 1. Optional. You can also rename your device. Click the **Rename** button and give your device a friendly name.
 
     > [!NOTE]
-    > Azure IoT Central does not update immediately. It may take a minute or two for the temperature, humidity, and pressure telemetry to be displayed. You can check that data is flowing into IoT Central by checking the **Raw data** tab.
-
-:::image type="content" source="media/iot-central-display-measurements.png" alt-text="The illustration shows how to display measurements.":::
-
+    > Azure IoT Central does not update immediately. You can check that data is flowing into IoT Central by checking the **Raw data** tab.
