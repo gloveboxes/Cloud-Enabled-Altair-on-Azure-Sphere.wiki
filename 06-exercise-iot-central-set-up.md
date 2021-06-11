@@ -28,7 +28,7 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 ## Step 2: Establish trust between IoT Central and your Azure Sphere Tenant
 
-1. If you're using Windows, open an Windows **PowerShell command line**. If you're using Linux, open **Terminal**.
+1. If you're using Windows, open a Windows **PowerShell command line**. If you're using Linux, open **Terminal**.
 
 2. Log in to your Azure Sphere tenant if you have not already done so.
 

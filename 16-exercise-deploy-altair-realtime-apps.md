@@ -1,4 +1,4 @@
-In this exercise, we'll deploy a real-time applications to your Azure Sphere.
+In this exercise, we'll deploy two real-time applications to your Azure Sphere.
 
 ## Deploy the AltairRT disk cache server project
 
@@ -20,7 +20,7 @@ You **must** set the project to **Release** mode which tells the C compiler to o
 
 1. Press <kbd>Ctrl+F5</kbd> to compile and deploy the application to the Azure Sphere.
 
-## Deploy the AltairRT enviroment monitor project
+## Deploy the AltairRT environment monitor project
 
 1. Start Visual Studio Code.
 1. Click **Open folder**.

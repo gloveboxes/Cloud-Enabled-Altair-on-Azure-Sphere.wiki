@@ -16,7 +16,7 @@
 
 1. From the sidebar menu, select **Device templates**, then the **Altair on Azure Sphere** template.
 
-1. Select **Customize**, and and expand the **Desired temperature** property. Update the property using the information from the table below and click **Save**.
+1. Select **Customize**, and expand the **Desired temperature** property. Update the property using the information from the table below and click **Save**.
 
     > [!div class="mx-imgBorder"]
     > ![The illustration shows how to customize a device template.](media/iot-central-template-customise.png)

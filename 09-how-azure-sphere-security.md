@@ -1,8 +1,8 @@
-In this unit you will learn about Azure Sphere security.
+In this unit, you will learn about Azure Sphere security.
 
 Applications on Azure Sphere are secure by default. You must grant capabilities to the application. Granting capabilities is key to Azure Sphere security and is also known as the [principle of least privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege?azure-portal=true). You should grant only the capabilities that the Azure Sphere application needs to run correctly, and no more.
 
-## IoT Central network endpoints
+## Azure IoT Central network endpoints
 
 When connecting to IoT Central you must declare the global device provisioning service endpoint as well as the endpoints for your IoT Central application. Otherwise, The Altair on Azure Sphere application will not be able to connect to IoT Central.
 

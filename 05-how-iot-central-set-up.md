@@ -1,4 +1,4 @@
-In this unit you will learn how to set up the Azure IoT Central application used to configure the Altair on Azure Sphere. From IoT Central you can set start-up parameters, review diagnostic information, and chart memory usage and weather data.
+In this unit, you will learn how to set up the Azure IoT Central application used to configure the Altair on Azure Sphere. From Azure IoT Central you can set start-up parameters, review diagnostic information, and chart memory usage and weather data.
 
 ## Components used
 

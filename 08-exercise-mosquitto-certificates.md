@@ -1,4 +1,4 @@
-In this unit you will learn how to generate the MQTT client certificates for the test.mosquitto.org MQTT Broker.
+In this unit, you will learn how to generate the MQTT client certificates for the test.mosquitto.org MQTT Broker.
 
 ## Mosquitto Certificates
 
@@ -14,7 +14,7 @@ They will be named:
 
 ### Install openssl
 
-For Linux users, you may need to install **openssl** if it is not installed by default. You can install openssl using your Linux distribution's package manager. For example, on Ubuntu ```sudo apt-get install openssl```.
+For Linux users, you may need to install **openssl** if it is not installed by default. You can install openssl using your Linux distributions package manager. For example, on Ubuntu ```sudo apt-get install openssl```.
 
 For Windows users either download ```openssl``` from [openssl.org](https://wiki.openssl.org/index.php/Binaries), or use [WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Windows Subsystem for Linux). Depending on the WSL Linux distribution you installed you may need to install **openssl**. You can install openssl using your Linux distribution's package manager. For example, on Ubuntu ```sudo apt-get install openssl```.
 

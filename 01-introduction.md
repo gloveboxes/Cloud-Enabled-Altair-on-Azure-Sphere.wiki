@@ -1,10 +1,10 @@
 <!--# Introduction to the Altair 8800 on Azure Sphere-->
 
-The Altair 8800 is considered to be the computer that kick-started the Personal Computer revolution. You can learn more about the Altair at https://en.wikipedia.org/wiki/Altair_8800. This learn module brings the Altair 8800 to the Azure Sphere.
+The Altair 8800 is considered to be the computer that kick-started the Personal Computer revolution. You can learn more about the Altair at https://en.wikipedia.org/wiki/Altair_8800. This Learn Module brings the Altair 8800 to the Azure Sphere.
 
 ## Introduction to Azure Sphere
 
-The traditional approach to IoT microcontroller development is that you are responsible for integrating and maintaining all the bits of a solution. This includes the communications stack, security, authentication, certificates, identity, encryption libraries, update processes, your solution and more. Not only are you a solution domain expert, but you are now responsible for tracking new and emerging security threats, mitigating, and updating to protect IoT devices. 
+The traditional approach to IoT microcontroller development is that you are responsible for integrating and maintaining all the bits of a solution. This includes the communications stack, security, authentication, certificates, identity, encryption libraries, update processes, your solution, and more. Not only are you a solution domain expert, but you are now responsible for tracking new and emerging security threats, mitigating, and updating to protect IoT devices. 
 
 Azure Sphere is a unique highly secure IoT platform. You focus on your solution, Azure Sphere deals with security, identity, certificates, reporting, tracking emerging attack vectors, mitigating, updating the platform, and application distribution to protect your solutions, customers, and reputations. 
 
@@ -19,11 +19,10 @@ Together these components implement [The Seven Properties of Highly Secure Devic
 
 # Introduction to the cloud enabled Altair 8800 on Azure Sphere
 
-The Azure Sphere is running an Open Source Intel 8080 emulator, and on top of the emulator we are layering Altair BASIC and CP/M. On CPM there is support for 3 languages - assembler, BASIC, and C - C and Assembler apps can be edited with Wordmaster.
+The Azure Sphere is running an Open Source Intel 8080 emulator, and on top of the emulator, we are layering Altair BASIC and CP/M. On CPM there is support for 3 languages - assembler, BASIC, and C - C and Assembler apps can be edited with Wordmaster.
 
 It integrates with Azure Services - IoT Central, Static Web Apps, and Azure VM for virtual disks and MQTT communications services. The Altair emulator running on the Azure Sphere is accessible via a web browser based terminal, so you can access the Altair emulator securely from anywhere given the right credentials.
 
-There are three apps running on the Azure Sphere - one on each Cortex core. Running on the Cortex A7 is the Altair emulator, plus communications stack (MQTT and Azure IoT C SDK). One of the Cortex M4 runs a Least Recently Used virtual disk cache, and on the second M4 core a environment sensor app is running.
+Three apps are running on the Azure Sphere - one on each Cortex core. Running on the Cortex A7 is the Altair emulator, plus communications stack (MQTT and Azure IoT C SDK). One of the Cortex M4 runs a Least Recently Used virtual disk cache, and on the second M4 core an environment sensor app is running.
 
 ![Azure Sphere end-to-end](media/altair-on-azure-sphere-architecture.png)
-

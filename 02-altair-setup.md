@@ -63,7 +63,7 @@ Pin No. | Function | Click Pin | MT3620 Pin Function | Description
 
 ## Software requirements
 
-There are five components to the cloud enabled Altair on Azure Sphere solution. These are:
+There are five components to the cloud-enabled Altair on Azure Sphere solution. These are:
 
 1. The Altair emulator running on the Azure Sphere.
 2. An IoT Central application for configuration and reporting.

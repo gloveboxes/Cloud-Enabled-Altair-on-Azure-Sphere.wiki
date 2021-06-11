@@ -5,7 +5,7 @@ Install the following software on your computer.
 1. If you have trouble connecting to the Azure Sphere over USB be sure to disable any VPNs you might have enabled.
 2. The **TAP-Windows Adapter V9** installed with VPN clients, including OpenVPN client is not compatible with the **TAP-Windows Adapter V9** required and installed by the Azure Sphere SDK. You will need to uninstall the VPN client and reinstall the Azure Sphere SDK for Visual Studio.
 3. Windows Users. If running the IoT Central ShowIoTCentralConfig command fails with a missing library message then delete the folder from ShowIoTCentralConfig from AppData\\Local\\Temp\\.net.
-4. Windows and VS Code users. You must add the Ninja and cmake to the Windows path. To do this, press the Windows key, type ```path```, select **Edit the system environment variables**, click the **Enviroment Variables** button, double click on **path** in the **User variables for ...** and add the paths for "ninja-win" and "CMake\bin", then click **OK**.
+4. Windows and VS Code users. You must add the Ninja and cmake to the Windows path. To do this, press the Windows key, type ```path```, select **Edit the system environment variables**, click the **Environment Variables** button, double click on **path** in the **User variables for ...** and add the paths for "ninja-win" and "CMake\bin", then click **OK**.
 
 ## Azure Sphere SDK version
 

@@ -1,10 +1,10 @@
-In this unit you will learn how the Cloud enabled Alatir on Azure Sphere connects to the Web Terminal.
+In this unit you will learn how the cloud-enabled Altair on Azure Sphere connects to the Web Terminal.
 
 ## Understanding the Altair on Azure Sphere communications architecture
 
-The cloud enabled Altair on Azure Sphere project connects to the Web Terminal by redirecting standard input and output over [MQTT](https://en.wikipedia.org/wiki/MQTT?azure-portal=true). The Web Terminal is a HTML/CSS/JavaScript application built on the [MQTT](https://www.eclipse.org/paho/index.php?page=clients/js/index.php&azure-portal=true) and [Xterm](https://xtermjs.org?azure-portal=true) JavaScript libraries.
+The cloud-enabled Altair on Azure Sphere project connects to the Web Terminal by redirecting standard input and output over [MQTT](https://en.wikipedia.org/wiki/MQTT?azure-portal=true). The Web Terminal is an HTML/CSS/JavaScript application built on the [MQTT](https://www.eclipse.org/paho/index.php?page=clients/js/index.php&azure-portal=true) and [Xterm](https://xtermjs.org?azure-portal=true) JavaScript libraries.
 
-By default the solution uses the publicly available **test.mosquitto.org** broker. The Altair on Azure Sphere MQTT client communicates with the broker over TLS using the wolfSSL library included with the Azure Sphere.
+By default, the solution uses the publicly available **test.mosquitto.org** broker. The Altair on Azure Sphere MQTT client communicates with the broker over TLS using the wolfSSL library included with the Azure Sphere.
 
 > [!div class="mx-imgBorder"]
 > ![The illustration shows the architecture of the web terminal.](media/altair-web-terminal.png)
