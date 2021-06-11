@@ -20,7 +20,7 @@ For Windows users either download ```openssl``` from [openssl.org](https://wiki.
 
 ### Download the Mosquitto Certificate Authority certificate
 
-Download the Mosquitto Certificate Authority certificate [mosquitto.org.crt (PEM format)](https://test.mosquitto.org/) and save it in the MQTT-C_Client\src\HighLevelApp\Certs folder.
+Download the Mosquitto Certificate Authority certificate [mosquitto.org.crt (PEM format)](https://test.mosquitto.org/) and save it in the AltairHL_emulator\certs folder.
 
 ### Generate the client certificates with openssl
 
@@ -38,4 +38,4 @@ Download the Mosquitto Certificate Authority certificate [mosquitto.org.crt (PEM
 
 3. Open the client.csr with your favorite text editor and copy and paste the CSR into the [Generate a TLS client certificate form](https://test.mosquitto.org/ssl/). After you submit the form, the certificate will be generated for you to download. The certificates are valid for 90 days.
 
-4. Save the ```client.key``` and the downloaded ```client.crt``` into the MQTT-C_Client\src\HighLevelApp\Certs folder
+4. Save the ```client.key``` and the downloaded ```client.crt``` into the AltairHL_emulator\certs.
