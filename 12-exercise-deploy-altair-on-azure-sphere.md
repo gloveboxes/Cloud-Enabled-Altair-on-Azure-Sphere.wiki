@@ -16,8 +16,8 @@ In this exercise, we'll deploy a high-level application to your Azure Sphere.
 
 1. Update the connection properties for the Azure IoT Central application.
 
-    - Update **CmdArgs** with your Azure IoT Central ID scope.
-    - Update **DeviceAuthentication** with your Azure Sphere Tenant ID. Remember, this was the numeric value returned from running the **azsphere tenant show-selected** command.
+    * Update **CmdArgs** with your Azure IoT Central ID scope.
+    * Update **DeviceAuthentication** with your Azure Sphere Tenant ID. Remember, this was the numeric value returned from running the **azsphere tenant show-selected** command.
 
 1. Update the **AllowedConnections** with the Azure IoT Central application endpoints you copied to Notepad.
 
@@ -130,8 +130,8 @@ The  Altair on Azure Sphere project supports developer boards from Avnet and See
 
 ## Step 5: Expected device behavior
 
-Observe the WLAN  (or User LED on the Seeed Studio Mini) status LED on your developer board while the device establishes a secure connection to IoT Central and the MQTT Broker
+Observe the WLAN status LED on your developer board while the device establishes a secure connection to IoT Central and the MQTT Broker
 
 1. While establishing a WiFi connection the WLAN LED will blink on for 700ms, then off for 700ms.
-1. While establishing a connection to IoT Central the WLAN LED will blink on for 100ms, then off for 1300ms.
+1. While establishing a connection to IoT Central and the MQTT Broker the WLAN LED will blink on for 100ms, then off for 1300ms.
 1. When the connection has been established with IoT Central the WLAN LED will blink on for 1300ms, then off for 100ms.
