@@ -90,14 +90,14 @@ The  Altair on Azure Sphere project supports developer boards from Avnet and See
 3. Uncomment the **set** command that corresponds to your Azure Sphere developer board. Ensure only one developer board is enabled.
 
     ```text
-    set(AVNET TRUE "AVNET Azure Sphere Starter Kit Revision 1 ")   
-    # set(AVNET_REV_2 TRUE "AVNET Azure Sphere Starter Kit Revision 2 ")  
+    set(AVNET TRUE "AVNET Azure Sphere Starter Kit Revision 1 ")
+    # set(AVNET_REV_2 TRUE "AVNET Azure Sphere Starter Kit Revision 2 ")
     # set(SEEED_STUDIO_RDB TRUE "Seeed Studio Azure Sphere MT3620 Development Kit (aka Reference Design Board or rdb)")
     # set(SEEED_STUDIO_MINI TRUE "Seeed Studio Azure Sphere MT3620 Mini Dev Board")
     ```
-    
+
 4. Select your front panel configuration. Uncomment the **set** command that corresponds to your front panel configuration.  Ensure only one front panel configuration is enabled.
-    
+
     ```text
     set(ALTAIR_FRONT_PANEL_NONE TRUE "Altair on Azure Sphere with no panel.")
     # set(ALTAIR_FRONT_PANEL_KIT TRUE "Altair front panel board")
@@ -114,9 +114,10 @@ The  Altair on Azure Sphere project supports developer boards from Avnet and See
 
 1. Select **CMake: [Release]: Ready** from the Visual Studio Code status bar.
 
-   <!-- ![The illustration shows CMake status.](media/visual-studio-code-start-application.png) -->
+   > [!div class="mx-imgBorder"]
+   > ![The illustration shows CMake status.](media/visual-studio-code-start-application.png)
 
-   :::image type="content" source="media/visual-studio-code-start-application.png" alt-text="The illustration shows CMake status.":::
+   <!-- :::image type="content" source="media/iot-central-certificate-verified.png" alt-text="The illustration shows CMake status."::: -->
 
 1. From Visual Studio Code, press <kbd>ctrl+F5</kbd> to build, deploy, and start the application on  the Azure Sphere device.
 
@@ -134,4 +135,3 @@ Observe the WLAN  (or User LED on the Seeed Studio Mini) status LED on your deve
 1. While establishing a WiFi connection the WLAN LED will blink on for 700ms, then off for 700ms.
 1. While establishing a connection to IoT Central the WLAN LED will blink on for 100ms, then off for 1300ms.
 1. When the connection has been established with IoT Central the WLAN LED will blink on for 1300ms, then off for 100ms.
-

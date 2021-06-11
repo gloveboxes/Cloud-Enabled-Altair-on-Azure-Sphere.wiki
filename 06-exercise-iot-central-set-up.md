@@ -10,17 +10,17 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 4. Expand the sidebar menu by clicking on the **Menu** icon.
 
-   <!-- > [!div class="mx-imgBorder"]
-   > ![The illustration shows how to expand the sidebar menu.](media/iot-central-burger-menu.png) -->
+   > [!div class="mx-imgBorder"]
+   > ![The illustration shows how to expand the sidebar menu.](media/iot-central-burger-menu.png)
 
-   :::image type="content" source="media/iot-central-burger-menu.png" alt-text="The illustration shows how to expand the sidebar menu.":::
+   <!-- :::image type="content" source="media/iot-central-burger-menu.png" alt-text="The illustration shows how to expand the sidebar menu."::: -->
 
 5. Navigate to **Build**, and select **Custom apps**.
 
-   <!-- > [!div class="mx-imgBorder"]
-   > ![The illustration shows how to create custom app.](media/iot-central-new-application.png) -->
+   > [!div class="mx-imgBorder"]
+   > ![The illustration shows how to create custom app.](media/iot-central-new-application.png)
 
-   :::image type="content" source="media/iot-central-new-application.png" alt-text="The illustration shows how to create custom app.":::
+   <!-- :::image type="content" source="media/iot-central-new-application.png" alt-text="The illustration shows how to create custom app."::: -->
 
 6. Specify the **Application name**, specify the **URL**, select the **Free** pricing plan, and complete the registration form.
 
@@ -70,10 +70,10 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 5. Copy the verification code to the clipboard.
 
-   <!-- > [!div class="mx-imgBorder"]
-   > ![The illustration shows how to verify a certificate.](media/iot-central-certificate-verify.png)   -->
+   > [!div class="mx-imgBorder"]
+   > ![The illustration shows how to verify a certificate.](media/iot-central-certificate-verify.png)  
 
-   :::image type="content" source="media/iot-central-certificate-verify.png" alt-text="The illustration shows how to verify a certificate.":::
+   <!-- :::image type="content" source="media/iot-central-certificate-verify.png" alt-text="The illustration shows how to verify a certificate."::: -->
 
 ### Verify the tenant CA certificate
 
@@ -95,10 +95,10 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 3. Click **Close** to dismiss the box.
 
-   <!-- > [!div class="mx-imgBorder"]
-   > ![The illustration shows a verified certificate.](media/iot-central-certificate-verified.png) -->
+   > [!div class="mx-imgBorder"]
+   > ![The illustration shows a verified certificate.](media/iot-central-certificate-verified.png)
 
-   :::image type="content" source="media/iot-central-certificate-verified.png" alt-text="The illustration shows a verified certificate.":::
+   <!-- :::image type="content" source="media/iot-central-certificate-verified.png" alt-text="The illustration shows a verified certificate."::: -->
 
 4. Click **Save**.
 
