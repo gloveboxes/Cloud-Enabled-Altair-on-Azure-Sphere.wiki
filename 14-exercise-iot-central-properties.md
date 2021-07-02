@@ -86,3 +86,26 @@
 
     > [!NOTE]
     > Azure IoT Central does not update immediately. You can check that data is flowing into IoT Central by checking the **Raw data** tab.
+
+## Create an IoT Central API Token
+
+You need to create an IoT Central API Token for the Altair Web Terminal.
+
+1. From the IoT Central sidebar menu, navigate to **Administration**, then **API Token**.
+1. Click **Generate token**.
+1. Name your token **Altair-Web-Terminal**.
+1. Click **Generate**
+1. **Copy** the generated token to notepad as you will need for the next step.
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows the device tabs.](media/iot-central-api-token-generate.png)
+
+## Generate the IoT Central URL
+
+You need the IoT Central URL for the Altair Web Terminal.
+
+1. From your browser address bar, **copy** the base address of your IoT Central application to notepad as you will need for the next step.
+1. Ensure you **remove** the trailing '**/**' from the URL.
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows the device tabs.](media/iot-central-application-url.png)

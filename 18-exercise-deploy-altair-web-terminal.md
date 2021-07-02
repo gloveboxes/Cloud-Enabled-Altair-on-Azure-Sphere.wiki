@@ -15,13 +15,94 @@ Install the Static Web Apps Extension from the [Extension Marketplace](https://c
 ## Deploy the Altair Web Terminal
 
 1. Still in Visual Studio Code, press <kbd>F1</kbd>
-1. Type **create static web app**, and select **Azure Static Web Apps: Ceate Static Web App...**.
+1. Type **create static web app**, and select **Azure Static Web Apps: Create Static Web App...(Advanced)**.
 1. Select your subscription.
-1. You will then be prompted to sign in with your GitHub account.
-1. 
+1. You may be prompted to sign in with your GitHub account.
+1. Enter the name of the static web app: Enter **AltairWebTerminal**.
+1. Select **Create a new resource group**.
+1. Name the resource group **AltairWebTerminal**.
+1. Select the **Free** sku.
+1. Choose **Custom** build preset.
+1. Enter the location of your application code. Enter **/Altair_Web_Terminal**.
+1. Enter the location of your Azure Function code. Enter **/Altair_Web_Terminal/api**.
+1. Enter the build output location. Ensure left **blank**.
+1. Select a location for the new resource. Select the desired location for the Static Web App.
 
-## Upload Altair Web Terminal local settings
+## Browser the Github Action
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows an example of the GitHub action running.](media/github-action-view.png)
+
+The action will take 2 or 3 minutes to run.
+
+## Create the Altair Web Terminal settings
+
+1. Still in Visual Studio Code, navigate to the Altair Web Terminal **api** directory.
+1. Right mouse click on the **local.settings.sample.json** file and rename the file to **local.settings.json**.
+1. Open the **local.settings.json** file.
+
+The MQTT Broker configuration is prepopulated to for the **test.mosquitto.org** public MQTT Broker.
+
+You need to configure the IoT Central settings using the IoT Central API Token and URL that you saved to notepad.
+
+1. Update the **IOT_CENTRAL_API_TOKEN** and **IOT_CENTRAL_URL** property values.
+
+When completed, your **local.settings.json** file will look similar to the following.
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows an example of the GitHub action running.](media/local_settings_json.png)
+
+## Upload the Altair Web Terminal local settings
 
 1. Still in Visual Studio Code, press <kbd>F1</kbd>
 1. Type **static local**, and select **Azure Static Web Apps: Upload Local Settings...**.
-1. 
+1. Select your subsciption.
+1. Select the **Static Web App**. Enter the name your created **AltairWebTerminal**.
+1. Select environment. Enter **Production**.
+
+The setting will then be uploaded.
+
+## Invite users to the Altair Web Terminal
+
+The Altair Web Terminal is secure and requires authenticated users so you need to invite users, including yourself to the Altair Web Terminal Static Web App.
+
+1. From the [Azure Portal](http://portal.azure.com).
+1. Select **All resources**.
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows an example of the GitHub action running.](media/azure_portal_all_resources.png)
+
+1. Filter resources by name. Type **AltairWebTerminal** in the filter dialogue box.
+1. Click on the **AltairWebTerminal** Static Web App.
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows an example of the GitHub action running.](media/static_web_app_select.png)
+
+1. Click **Role managament**, followed by **Invite**.
+1. Select your **Authentication provider**.
+1. Enter your **Email address** or **User handle**.
+1. For Role, type **users**.
+1. Then click **Generate**.
+1. Finally, copy the Invite link to the clipboard.
+
+## Activate the Invite link
+
+1. If the invite link is for you, then paste the **Invite link** in to your browser address bar.
+1. You will be asked to authenticate using the email address or user handle.
+1. You will need to grant consent.
+
+1. If the invite link is for someone else then send it to them and they will need to authenticate and grant consent.
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows an example of the GitHub action running.](media/static_web_app_invite.png)
+
+## Connect the Altair Web Terminal to your Azure Sphere
+
+Now you have authenticated to the Altair Web Terminal your need to connect to your Azure Sphere.
+
+1. In the terminal type **Hello**, then paste in your Azure Sphere **Device ID**, and then press **Enter**.
+
+
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows an example of the GitHub action running.](media/altair_web_terminal.png)
