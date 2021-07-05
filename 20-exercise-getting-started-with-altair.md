@@ -1,4 +1,4 @@
-In this exercise, we will learn how to learn how to get started with the Altair emulator
+In this exercise, you will learn how to learn how to get started with the Altair emulator
 
 The Azure Sphere is running an Open Source Intel 8080 emulator, and on top of the emulator, we are layering Altair BASIC and CP/M. On CPM there is support for 3 languages - assembler, BASIC, and C - C and Assembler apps can be edited with Wordmaster.
 
@@ -104,9 +104,15 @@ The disk loader will run and will load CP/M from (virtual) disk 1 aka Disk A:.
 
 ### 4x4 Keypad and 8x8 LED Click Mappings
 
-| 4x4 Input Mode | 4x4 Command Mode | 8x8 Status LEDs
+The 4x4 keypad has two modes of operation that a toggle by pressing **Button B** on the Avnet Azure Sphere starter kit.  
+
+The two modes are:
+* Command Mode: In this mode the buttons take on the role of the command switches on the Altair. In this mode you have access to CPU STOP, CPU RUN, SINGLE STEP, EXAMINE, EXAMINE NEXT, DEPOSIT, and DEPOSIT NEXT.
+* Input Mode: Input data bus and address bus values.
+
+| 4x4 Command Mode | 4x4 Input Mode | 8x8 Status LEDs
 |------------|--------------|--------------|
-| ![The illustration shows an example of the GitHub action running.](media/altair-input-mode-buttons.png)      | ![The illustration shows an example of the GitHub action running.](media/altair-command-mode-buttons.png)        | ![The illustration shows an example of the GitHub action running.](media/altair-click-panel-leds.png) |
+| ![The illustration shows an example of the GitHub action running.](media/altair-command-mode-buttons.png)      | ![The illustration shows an example of the GitHub action running.](media/altair-input-mode-buttons.png)        | ![The illustration shows an example of the GitHub action running.](media/altair-click-panel-leds.png) |
 
 
 
