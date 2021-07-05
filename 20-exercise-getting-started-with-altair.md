@@ -33,11 +33,10 @@ and press Enter.
 
 ### Useful commands
 
-```code
-list
-new
-load
-```
+* list
+* new
+* load
+
 
 Refer to the [Altair 8800 BASIC Reference Manual](http://vtda.org/docs/computing/MITS/MITS_Altair8800Basic4.1Reference_April1977.pdf) for the complete guide to the Altair BASIC language.
 
