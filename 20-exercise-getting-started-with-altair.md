@@ -102,9 +102,9 @@ The disk loader will run and will load CP/M from (virtual) disk 1 aka Disk A:.
 
 ## Avnet starter kit with the 4x4 keypad and 8x8 LED panel Clicks
 
-The 4x4 keypad has two modes of operation that a toggle by pressing **Button B** on the Avnet Azure Sphere starter kit.  
+The 4x4 keypad has two modes of operation that can be selected by pressing **Button B** on the Avnet Azure Sphere starter kit.  
 
-The two modes are:
+The two operation modes are:
 * Command Mode: In this mode the buttons take on the role of the command switches on the Altair. In this mode you have access to CPU STOP, CPU RUN, SINGLE STEP, EXAMINE, EXAMINE NEXT, DEPOSIT, and DEPOSIT NEXT.
 * Input Mode: Input data bus and address bus values.
 
