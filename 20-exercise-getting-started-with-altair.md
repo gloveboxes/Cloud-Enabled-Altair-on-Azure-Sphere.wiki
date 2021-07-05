@@ -100,9 +100,7 @@ The disk loader will run and will load CP/M from (virtual) disk 1 aka Disk A:.
         This will start load up CP/M.
 
 
-## Avnet starter boards with the 4x4 keypad and 8x8 LED panel Clicks
-
-### 4x4 Keypad and 8x8 LED Click Mappings
+## Avnet starter kit with the 4x4 keypad and 8x8 LED panel Clicks
 
 The 4x4 keypad has two modes of operation that a toggle by pressing **Button B** on the Avnet Azure Sphere starter kit.  
 
