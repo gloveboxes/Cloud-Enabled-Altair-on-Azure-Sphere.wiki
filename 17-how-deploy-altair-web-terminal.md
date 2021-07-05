@@ -9,6 +9,6 @@ The cloud-enabled Altair on Azure Sphere project connects to the Web Terminal by
 
 ## Altair Web Terminal Azure Static Web Apps
 
-The Altair Web Terminal is implemented as an [Azure Static Web App](https://docs.microsoft.com/en-us/azure/static-web-apps/).
+The Altair Web Terminal is implemented as an [Azure Static Web App](https://docs.microsoft.com/en-us/azure/static-web-apps?azure-portal=true).
 
 In the following exercise, you will learn how to deploy the Altair Web Terminal Static Web App.

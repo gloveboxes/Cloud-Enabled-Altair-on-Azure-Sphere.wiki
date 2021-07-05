@@ -98,11 +98,11 @@ The Altair Web Terminal is secure and requires authenticated users so you need t
 
 ## Connect the Altair Web Terminal to your Azure Sphere
 
-Now you have authenticated to the Altair Web Terminal your need to connect to your Azure Sphere.
+Now you have authenticated the Altair Web Terminal your need to connect to your Azure Sphere over MQTT.
 
-1. In the terminal type **Hello**, then paste in your Azure Sphere **Device ID**, and then press **Enter**.
+1. Enter your **IoT Central device name**, and click **Connect**.
 
-
+The MQTT Broker status message changes to **Connecting...**, when it has successfully connected, the status will change to **Connected**.
 
 > [!div class="mx-imgBorder"]
-> ![The illustration shows an example of the GitHub action running.](media/altair_web_terminal.png)
+> ![The illustration shows an example of the GitHub action running.](media/web-terminal-connect.png)

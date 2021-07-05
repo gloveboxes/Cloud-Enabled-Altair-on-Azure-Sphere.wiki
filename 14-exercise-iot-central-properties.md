@@ -10,11 +10,20 @@
 
     Note, it may take a minute for your device is displayed in the devices section.
 
+## Rename your device
+
+Rename your device in IoT Central ensuring that the name is unique. The Web Terminal uses this name to retrieve the Channel ID property from IoT Central. The Channel ID is used to create unique MQTT topic names used by the Altair emulator and the Web Terminal.
+
+From the Device menu bar, select **Manage device**, then **Rename**.
+
+> [!div class="mx-imgBorder"]
+> ![The illustration shows how to customize a device template.](media/iot-central-device-rename.png)
+
 ## Customize the Altair on Azure Sphere template
 
 ### Customize properties
 
-1. From the sidebar menu, select **Device templates**, then the **Altair on Azure Sphere** template.
+From the Device menu bar, select **Edit template**.
 
 1. Select **Customize**, and expand the **Desired temperature** property. Update the property using the information from the table below and click **Save**.
 
@@ -50,6 +59,7 @@
     <!-- :::image type="content" source="media/iot-central-template-properties-properties.png" alt-text="The illustration shows how to customize a device template."::: -->
 
 1. Select the following properties.
+    * Channel ID
     * CPU State
     * Desired temperature
     * LED Brightness
@@ -61,6 +71,25 @@
     > ![The illustration shows how to save a device template.](media/iot-central-template-properties.png)
 
     <!-- :::image type="content" source="media/iot-central-template-properties.png" alt-text="The illustration shows how to customize a device template."::: -->
+
+### Add an Environment data visualization view
+
+1. Click **Views** and select **Visualizing the device**.
+
+    > [!div class="mx-imgBorder"]
+    > ![The illustration shows how to expand properties.](media/iot-central-visualise-create.png)
+
+1. Name the view **Environment**.
+1. From the **Start with a visual** list, select **Line chart**, scroll to the end of the list, and select **Add tile**.
+1. Click the **Configure** icon on the tile.
+1. Click **+ Capability**.
+1. From the capability list, select **Temperature**.
+
+    > [!div class="mx-imgBorder"]
+    > ![The illustration shows how to expand properties.](media/iot-central-visualise-tile-capabiities.png)
+
+1. Click **Update**.
+1. Click **Save**.
 
 ### Publish template
 
@@ -82,14 +111,23 @@
 
     <!-- :::image type="content" source="media/iot-central-device-tabs.png" alt-text="The illustration shows how to display measurements."::: -->
 
-1. Optional. You can also rename your device. Click the **Rename** button and give your device a friendly name.
+## Update the Device properties tab
 
-    > [!NOTE]
-    > Azure IoT Central does not update immediately. You can check that data is flowing into IoT Central by checking the **Raw data** tab.
+Set the initial state for the Altair emulator.
+
+Set as following:
+
+1. CPU state: Running
+1. Desired Temperature (Celsius): 30
+1. LED Brightness (Avnet with LED Click): 2
+1. Local serial output: Disabled
+1. The Channel ID is for information only. It is required for the Virtual Disk Server.
 
 ## Create an IoT Central API Token
 
 You need to create an IoT Central API Token for the Altair Web Terminal.
+
+The Web Terminal Static Web App includes an Azure Function that needs the API Token to connect to your IoT Central application. The Azure Function locates your device by its display name to retrieve the Channel Id used to form unique MQTT topic names used for communications between the Altair emulator running on the Azure Sphere and the console running in the Web Terminal.
 
 1. From the IoT Central sidebar menu, navigate to **Administration**, then **API Token**.
 1. Click **Generate token**.

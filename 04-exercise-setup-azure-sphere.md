@@ -141,7 +141,7 @@ The Peacock extension allows you to change the color of your Visual Studio Code 
 ## Clone the Altair on Azure Sphere git repository
 
 > [!NOTE]
-> Clone the *Azure Sphere Developer Learning Path* to a directory close to the root directory on your computer. For example, **c:\lab**, or **~/**. The reason is that the Azure Sphere build process uses CMake which can struggle with long path and directory names.
+> Clone the *Altair projecy* to a directory close to the root directory on your computer. For example, **c:\lab**, or **~/**. The reason is that the Azure Sphere build process uses CMake which can struggle with long path and directory names.
 
 ```bash
 git clone --recurse-submodules --depth 1 https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere.git

@@ -4,27 +4,29 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 1. Open this link in a new window: [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true).
 
-2. Click **Build a solution**.
+1. Click **Build a solution**.
 
-3. You'll need to sign with your Microsoft personal, work, or school account. If you do not have a Microsoft account, then you can create one for free by using the **Create one!** link.
+1. You'll need to sign with your Microsoft personal, work, or school account. If you do not have a Microsoft account, then you can create one for free by using the **Create one!** link.
 
-4. Expand the sidebar menu by clicking on the **Menu** icon.
+1. Expand the sidebar menu by clicking on the **Menu** icon.
 
    > [!div class="mx-imgBorder"]
    > ![The illustration shows how to expand the sidebar menu.](media/iot-central-burger-menu.png)
 
    <!-- :::image type="content" source="media/iot-central-burger-menu.png" alt-text="The illustration shows how to expand the sidebar menu."::: -->
 
-5. Navigate to **Build**, and select **Custom apps**.
+1. Navigate to **Build**, select **Custom app**, and click **Create app**.
 
    > [!div class="mx-imgBorder"]
    > ![The illustration shows how to create custom app.](media/iot-central-new-application.png)
 
    <!-- :::image type="content" source="media/iot-central-new-application.png" alt-text="The illustration shows how to create custom app."::: -->
 
-6. Specify the **Application name**, specify the **URL**, select the **Free** pricing plan, and complete the registration form.
+1. Specify the **Application name**, specify the **URL**.
 
-7. Click **Create**.
+1. Select the pricing plan, for now, select **Free**, you can migrate to a standard plan with 2 free devices after 7 days.
+
+1. Click **Create**.
 
 ## Step 2: Establish trust between IoT Central and your Azure Sphere Tenant
 
@@ -36,7 +38,7 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
    azsphere login
    ```
 
-3. Make a note of the current directory or change to the **Azure-Sphere** directory. You'll need the name of this directory in the next step.
+3. Make a note of the current directory. You'll need the name of this directory in the next step.
 
 4. Download the certificate authority (CA) certificate for your Azure Sphere tenant:
 
@@ -50,13 +52,12 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 1. From IoT Central, go to **Administration** > **Device Connection**.
 
-2. Click **+ Create an enrollment group**
+1. Click **+ Create an enrollment group**.
 
-3. Name the enrollment group **Azure Sphere**
-
-4. Select Certificates (X.509) from the Attestation type dropdown.
-
-5. Click Save
+1. Name the enrollment group **Azure Sphere**.
+1. Leave group type set to **IoT devices**.
+1. Select Certificates (X.509) from the Attestation type dropdown.
+1. Click Save.
 
 ### Upload the Azure Sphere tenant CA certificate to Azure IoT Central and generate a verification code
 

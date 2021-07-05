@@ -49,6 +49,7 @@ In this exercise, we'll deploy a high-level application to your Azure Sphere.
         "SpiMaster": [ "$MT3620_ISU1_SPI" ],
         "PowerControls": [ "ForceReboot" ],
         "AllowedConnections": [
+            "test.mosquitto.org",
             "global.azure-devices-provisioning.net",
             "iotc-9999bc-3305-99ba-885e-6573fc4cf701.azure-devices.net",
             "iotc-789999fa-8306-4994-b70a-399c46501044.azure-devices.net",
@@ -60,12 +61,11 @@ In this exercise, we'll deploy a high-level application to your Azure Sphere.
             "iotc-99999e59-df2a-41d8-bacd-ebb9999143ab.azure-devices.net",
             "iotc-c0a9999b-d256-4aaf-aa06-e90e999902b3.azure-devices.net",
             "iotc-f9199991-ceb1-4f38-9f1c-13199992570e.azure-devices.net",
-            "test.mosquitto.org",
             "api.timezonedb.com",
             "api.openweathermap.org",
             "get.geojs.io"
         ],
-        "DeviceAuthentication": "9d7e79eb-9999-43ce-9999-fa8888888894"
+        "DeviceAuthentication": "9d799999-9999-43ce-9999-fa8888888894"
         "AllowedApplicationConnections": [
             "2e319eae-7be5-4a0c-ba47-9353aa6ca96a",
             "9b684af8-21b9-42aa-91e4-621d5428e497"
