@@ -33,7 +33,7 @@ and press Enter.
 
 ### Useful commands
 
-```basic
+```text
 list
 new
 load
@@ -60,7 +60,7 @@ load "TICTACTOE.BAS"
 
 Then run the application.
 
-```basic
+```text
 run
 ```
 
@@ -102,11 +102,11 @@ The disk loader will run and will load CP/M from (virtual) disk 1 aka Disk A:.
 
 ## Avnet starter boards with the 4x4 keypad and 8x8 LED panel Clicks
 
-### 4x4 keypad mappings
+### 4x4 keypad and 8x8 LED mappings
 
-| Input Mode | Command Mode |
+| 4x4 Input Mode | 4x4 Command Mode | 8x8 Status LEDs
 |------------|--------------|
-| ![The illustration shows an example of the GitHub action running.](media/altair-input-mode-buttons.png)      | ![The illustration shows an example of the GitHub action running.](media/altair-command-mode-buttons.png)        |
+| ![The illustration shows an example of the GitHub action running.](media/altair-input-mode-buttons.png)      | ![The illustration shows an example of the GitHub action running.](media/altair-command-mode-buttons.png)        | ![The illustration shows an example of the GitHub action running.](media/altair-click-panel-leds.png) |
 
 
 
