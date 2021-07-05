@@ -33,7 +33,7 @@ and press Enter.
 
 ### Useful commands
 
-```text
+```code
 list
 new
 load
