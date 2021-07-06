@@ -18,6 +18,7 @@
 - [18 Exercise: Deploy altair web terminal](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/18-exercise-deploy-altair-web-terminal.md)
 - [19 How: Getting started with the Altair](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/19-how-getting-started-with-altair.md)
 - [20 Exercise: Getting started with altair](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/20-exercise-getting-started-with-altair.md)
+- [20a Exercise: Getting started with the Altair front panel](20a-exercise-getting-started-with-the-altair-front-panel)
 - [21 How: Deploy private MQTT broker](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/21-how-deploy-private-mqtt-broker.md)
 - [22 Exercise: Deploy private mqtt broker](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/22-exercise-deploy-private-mqtt-broker)
 - [23 summary](https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere/wiki/23-summary.md)
