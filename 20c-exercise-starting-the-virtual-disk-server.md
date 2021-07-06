@@ -3,6 +3,26 @@
 
 ## Starting the Virtual Disk Server
 
+The virtual disk server can run on your desktop, a local computer, such as a Raspberry Pi, or in a cloud based Azure Virtual Machine. With the Virtual Server running **Disk B:** on the Altair emulator is read/write enables and you can save your programs to disk drive B:
+
+Disk sectors reads and writes for drive B: are redirected over MQTT to the Mosquitto MQTT Broker and then to a backend Python based virtual disk server. Disk sectors are also cached on one of the real time cores to significantly improve performance.
+
+![Altair Web Terminal Architecture ](media/altair-web-terminal.png)
+
+### Run the Python Virtual Disk Server
+
+From terminal window:
+
+1. Ensure Python3 is installed on your computer. You can install from [Python.org](www.python.org)
+1. Navigate to **AltairPY_virtual_disk_server** directory.
+1. Start the Python Virtual Disk Server
+
+    ```bash
+    python3 PyDiskSvr.py --channelid <YOUR DEVICE CHANNEL ID FROM IOT CENTRAL>
+    ```
+1. Leave the PyDiskSvr Python application running in the background.
+
+
 ### Read/Write Drive
 
 B:
