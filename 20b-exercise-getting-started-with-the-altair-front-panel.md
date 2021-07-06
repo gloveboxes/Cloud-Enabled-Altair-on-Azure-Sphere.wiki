@@ -8,8 +8,6 @@ The Altair emulator on the Azure Sphere has three possible front panel configura
 1. The 4x4 keypad and 8x8 LED panel MikroE Click boards
 1. The Altair Front panel
 
-See the [Intel 8080 Assembly Language Programming Manual](resources/8080asm.pdf?azure-portal=true) for information on the Intel 8080 instruction set.
-
 ### The Virtual Front Panel
 
 To access the Virtual Front panel you must be connected to the Altair emulator via the Web Terminal. 
@@ -22,7 +20,7 @@ To access the Virtual Front panel you must be connected to the Altair emulator v
     * **d** = DEPOSIT
     * **dn** = DEPOSIT NEXT
     * **s** = SINGLE STEP
-1. If you wanted to set a three byte Intel 8080 Jmp instruction to address 0x0000 at address 0x0100 then you would do the following:
+1. If you wanted to load the three byte [Intel 8080 Jmp](resources/8080asm.pdf?azure-portal=true) at address 0x0100 then you would do the following:
     * Type **100000000** (0x0100) followed by Enter.
     * Type **e** for EXAMINE, followed by Enter to set the CPU current instruction point to address 0x0100.
     * Type **11000011** (The Intel 8080 opcode for Jmp) followed by Enter.
@@ -42,53 +40,10 @@ To access the Virtual Front panel you must be connected to the Altair emulator v
         ```
 1. To exit CPU Monitor mode press <kbd>ctrl+M</kbd>
 1. Note, you are directly setting memory addresses and you will likely overwrite something importand and crash the Altair emulator, if this happens then just reset and experiment again.
-    
-  
 
-### The MikroE Click Panel
+### The Avnet Click Front Panel (with the MikroE 4x4 key and 8x8 LED panel Click boards)
 
-### The Altair Front Panel
-
-
-## Booting CP/M
-
-There are three ways that you can boot up CP/M depending on your hardware configuration.
-
-When the Altair emulator starts it loads Altair 8k Basic at address 0x0000 and the disk image loader at address 0xff00 HEX (111111110000000 Binary).
-To load CP/M we are going to set the CPU instruction pointer to 0xff00 HEX and tell the CPU to run the code from that address.
-The disk loader will run and will load CP/M from (virtual) disk 1 aka Disk A:.
-
-### For all hardware configurations
-
-1. Enter CPU Monitor Mode.
-
-    1. In the Web Terminal, press Ctrl+M. This will stop the CPU and you will now be in CPU Monitor Mode.
-    1. Press **Button A** on the Azure Sphere. CP/M will load.
-
-    For the more adventurous:
-
-    1. In the Web Terminal, press Ctrl+M. This will stop the CPU and you will now be in CPU Monitor Mode. Now set the CPU instruction pointer to 0xff00 HEX (111111110000000 Binary).
-    
-    1. Type the following:
-
-        ```text
-        1111111100000000
-        ```
-
-        Set the CPU current instruction pointer with the Examine (e) command.
-
-        ```text
-        e
-        ````
-
-        Then press Ctrl+M to exit CPU Monitor Mode and start the CPU running.
-
-        This will start load up CP/M.
-
-
-## Avnet starter kit with the 4x4 keypad and 8x8 LED panel clicks 
-
-The 4x4 keypad has two modes of operation, command mode, and input mode. The modes are selected by pressing **Button B** on the Avnet Azure Sphere starter kit. If you have the 8x8 LED Click panel then **C** or **I** will briefly be displayed on the panel. 
+The [MikroE 4x4 Key Click](https://www.mikroe.com/4x4-key-click) has two modes of operation, command mode, and input mode. The modes are selected by pressing **Button B** on the Avnet Azure Sphere starter kit. When you change modes the [MikroE 8x8 R LED Click](https://www.mikroe.com/8x8-r-click) will briefly display **C** or **I**.
 
 ### Command Mode
 
@@ -99,32 +54,90 @@ In **Command Mode**, the buttons take on the role of the command switches on the
 
 ### Input Mode
 
-In **Input Mode**, the buttons take on the role of setting bit values on the data bus and address bus.
+In **Input Mode**, the buttons take on the role of the 16 address/data switches on the Altair. Using the 16 buttons on the MikroE 4x4 Key Click you can set the bit values to be loaded onto the data bus or address bus.
 
-![The illustration shows an example of the GitHub action running.](media/altair-input-mode-buttons.png) 
+![The illustration shows an example of the GitHub action running.](media/altair-input-mode-buttons.png)
 
-## The 8x8 LED Panel Click layout
+## The 8x8 LED Click layout
 
-The top row of LEDs are the Altair status indicators. In **CPU STOP** mode, the middle row of LEDs displays the bits set on the Data Bus, the bottom two rows display the bits set on the Address Bus. In **CPU RUN** mode, the Data and Address bus LEDs are are sampled every 20 milliseconds and a more of an indicator of activity.
+The top row of LEDs are the Altair status indicators. In **CPU STOP** mode, the middle row of LEDs displays the 8 bits on the Data Bus, the bottom two rows display the 16 bits set on the Address Bus. In **CPU RUN** mode, the Data and Address bus LEDs are are sampled every 20 milliseconds and are an indicator of activity.
 
 ![The illustration shows an example of the GitHub action running.](media/altair-click-panel-leds.png)
 
+### Loading an Intel 8080 opcode using the Click front panel
 
-1. Press the **CPU Stop** button
-1. Press **Button A** on the Azure Sphere board to enter Input Mode
-1. Using the keypad you need to turn off all the LED on the bottom row of the 8x8 LED click and turn on all the LEDs on the second the bottom row of the 8x8 LED click. 
-1. Press **Button A** to return to Command Mode
-1. Press the **Examine** button
+Taking the same example as the virtual front panel. We are going to load the three byte [Intel 8080 Jmp](resources/8080asm.pdf?azure-portal=true) at address 0x0100.
 
+Follow along:
 
+1. Press **STOP CPU**.
+1. Press **Button B** on the Avnet Stater kit to switch to **Input** mode.
+1. Press button **8** to set address 0x0100.
+1. Press **Button B** on the Avnet Stater kit to switch to **Command** mode.
+1. Press **EXAMINE** to set the CPU instruction pointer.
+1. Press **Button B** on the Avnet Stater kit to switch to **Input** mode.
+1. Press button **8** to turn off the address just entered.
+1. Press buttons **7**, **6**, **1**, and **0** to set the Intel 8080 Jmp instruction
 
+![Image show the LEDS 7,6,1,0 set for Intel opcode jmp](media/altair-intel-8080-jmp-opcode.png)
 
+1. Press **Button B** on the Avnet Stater kit to switch to **Command** mode.
+1. Press **DEPOSIT** to deposit the first byte of the Jmp instruction at address 0x0100.
+1. Press **Button B** on the Avnet Stater kit to switch to **Input** mode.
+1. Press buttons **7**, **6**, **2**, and **1** to turn off the switches set in the previous step
+1. Press **Button B** on the Avnet Stater kit to switch to **Command** mode.
+1. Press **DEPOSIT NEXT** to deposit zero into the **high** order jump address
+1. Press **DEPOSIT NEXT** again to deposit zero into the **low** order jump address
 
+Set the CPU Instruction pointer to 0x0100
 
+1. Press **Button B** on the Avnet Stater kit to switch to **Input** mode.
+1. Press button **8** to set address 0x0100.
+1. Press **Button B** on the Avnet Stater kit to switch to **Command** mode.
 
-[CP/M Reference Manual](http://www.cpm.z80.de/manuals/cpm22-m.pdf)
+Execute the instruction
 
-### Virtual Disk Server
+1. Press **SINGLE STEP**
+1. Press **SINGLE STEP** again and note the address on the address bus will change to zero. All of the address bus LEDS will be turned off.
 
-## CPU Monitor Mode
+1. Press **CPU START** to start the CPU running again.
 
+Note, you can observe the instruction being executed in the Web Terminal as well.
+
+```text
+    Examine: Address bus: 00000001 00000000 (0x0100), Data bus 11000011 (0xc3), JMP adr          (3 byte instruction)
+Single step: Address bus: 00000001 00000000 (0x0100), Data bus 11000011 (0xc3), JMP adr          (3 byte instruction)
+Single step: Address bus: 00000000 00000000 (0x0000), Data bus 11000011 (0xc3), JMP adr          (3 byte instruction)
+```
+
+## Altair Front Panel
+
+The Altair front panel board can be used with the Avnet Starter Kit and the Seeed Studio Reference Design Board.
+
+![](media/altair-front-panel.png)
+
+### Loading an Intel 8080 opcode using the Altair front panel
+
+Taking the same example as the virtual front panel. We are going to load the three byte [Intel 8080 Jmp](resources/8080asm.pdf?azure-portal=true) at address 0x0100.
+
+Follow along:
+
+1. Flick the **STOP** switch.
+1. Turn on address/data bus switch **8** by moving to the up position to set address 0x0100. Ensure all other switches are down in the off position.
+1. Flick the **EXAMINE** switch to set the CPU instruction pointer.
+1. Set address/data bus switch 8 to the off position.
+1. Set address/data bus switches 7, 6, 1 and 0 on (moved to the up position). This is the Intel 8080 jmp instruction.
+1. Flick the **DEPOSIT** switch.
+1. Turn off all address/data bus switches.
+1. Flick the **DEPOSIT NEXT** switch to load zero into the **high** order jump address
+1. Flick the **DEPOSIT NEXT** switch again to load zero into the **low** order jump address
+
+Set the CPU Instruction pointer to 0x0100
+
+1. Turn on address/data bus switch **8** by moving to the up position to set address 0x0100. Ensure all other switches are down in the off position.
+1. Flick the **EXAMINE** switch to set the CPU instruction pointer.
+
+Execute the instruction
+
+1. Flick the **SINGLE STEP** switch.
+1. Flick **SINGLE STEP** again and note the address on the address bus will change to zero. All of the address bus LEDS will be turned off.

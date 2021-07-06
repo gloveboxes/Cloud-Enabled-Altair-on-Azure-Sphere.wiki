@@ -10,6 +10,7 @@ The following are useful reference manuals for the Altair emulator:
 
 1. [Altair 8800 BASIC Reference Manual](MITS_Altair8800Basic4.1Reference_April1977.pdf?azure-portal=true) 
 1. [Intel 8080 Assembly Language Programming Manual](resources/8080asm.pdf?azure-portal=true)
+1. [CP/M Reference Manual](http://www.cpm.z80.de/manuals/cpm22-m.pdf)
 1. [Microsoft Basic 80](resources/Microsoft_BASIC-80.pdf?azure-portal=true)
 1. [BDS C User's Guide](resources/BDS_C_Compiler.pdf?azure-portal=true)
 1. [Microsoft MACRO-80 Assembler](resources/Microsoft M80 Assembler.pdf?azure-portal=true)
