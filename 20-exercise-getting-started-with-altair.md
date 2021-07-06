@@ -65,13 +65,15 @@ run
 
 ## Understanding the Altair front panel configurations
 
-The Altair front panel is made up of status LEDs and switches used to set the state of the Altair.
+The Altair front panel is made up of status LEDs and switches used to set the state of the Altair emulated Intel 8080 CPU.
 
 The Altair emulator on the Azure Sphere has three possible front panel configurations:
 
 1. Virtual Front Panel
 1. The 4x4 keypad and 8x8 LED panel MikroE Click boards
 1. The Altair Front panel
+
+See the [Intel 8080 Assembly Language Programming Manual](resources/8080asm.pdf?azure-portal=true) for information on the Intel 8080 instruction set.
 
 ### The Virtual Front Panel
 
@@ -87,7 +89,7 @@ To access the Virtual Front panel you must be connected to the Altair emulator v
     * **s** = SINGLE STEP
 1. If you wanted to set a three byte Intel 8080 Jmp instruction to address 0x0000 at address 0x0100 then you would do the following:
     * Type **100000000** (0x0100) followed by Enter.
-    * Type **e** for EXAMINE, followed by Enter to set the CPU current instruction point to address 0x00f0.
+    * Type **e** for EXAMINE, followed by Enter to set the CPU current instruction point to address 0x0100.
     * Type **11000011** (The Intel 8080 opcode for Jmp) followed by Enter.
     * Type **d** followed by Enter to DEPOSIT the instruction at address 0x0000.
     * Type **0** followed by Enter to set the high order address for the Jump instruction.
