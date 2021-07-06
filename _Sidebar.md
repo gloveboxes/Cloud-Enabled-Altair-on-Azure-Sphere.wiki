@@ -20,7 +20,7 @@
 - [20a Exercise: Getting started with Altair programming](20a-exercise-getting-started-with-altair-programming)
 - [20b Exercise: Getting started with the Altair front panel](20b-exercise-getting-started-with-the-altair-front-panel)
 - [20c Exercise: Starting the virtual disk server](20c-exercise-starting-the-virtual-disk-server)
-- [20d Exercise: Getting started with the Altair CP/M](20c-exercise-getting-started-with-altair-cpm)
+- [20d Exercise: Getting started with the Altair CP/M](20d-exercise-getting-started-with-altair-cpm)
 - [21 How: Deploy private MQTT broker](21-how-deploy-private-mqtt-broker.md)
 - [22 Exercise: Deploy private mqtt broker](22-exercise-deploy-private-mqtt-broker)
 - [23 summary](23-summary)
