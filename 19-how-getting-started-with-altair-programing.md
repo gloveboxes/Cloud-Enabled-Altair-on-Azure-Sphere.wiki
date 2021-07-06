@@ -16,5 +16,6 @@ The following are useful reference manuals for the Altair emulator:
 1. [Microsoft MACRO-80 Assembler](resources/Microsoft M80 Assembler.pdf?azure-portal=true)
 1. [Microsoft LINK-80 Loader](resources/Microsoft L80 Linker.pdf?azure-portal=true)
 1. [WordStar user's guide](resources/WordStar_3_General_Information.pdf?azure-portal=true)
+1. [CP/M BDOS System Calls](resources/CP_M information archive _ BDOS_system_calls.pdf)
 
 In the follow exercise you learn how to write your first Altair BASIC application, and how to start CP/M and write applications in Basic, C, and Assembler.
