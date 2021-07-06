@@ -1,6 +1,5 @@
-In this exercise, you will learn how to learn how to get started with the Altair emulator
+In this exercise, you will learn how to write your first Altair BASIC application, and how to start CP/M and write applications in Basic, C, and Assembler.
 
-The Azure Sphere is running an Open Source Intel 8080 emulator, and on top of the emulator, we are layering Altair BASIC and CP/M. On CPM there is support for 3 languages - assembler, BASIC, and C - C and Assembler apps can be edited with Wordmaster.
 
 ## Altair Basic
 
@@ -37,8 +36,7 @@ and press Enter.
 * new
 * load
 
-
-Refer to the [Altair 8800 BASIC Reference Manual](http://vtda.org/docs/computing/MITS/MITS_Altair8800Basic4.1Reference_April1977.pdf) for the complete guide to the Altair BASIC language.
+Refer to the [Altair 8800 BASIC Reference Manual](MITS_Altair8800Basic4.1Reference_April1977.pdf?azure-portal=true) for more information.
 
 ### Loading applications
 
@@ -51,7 +49,7 @@ There are six preloaded Altair BASIC applications:
 * WEATHER.BAS
 * IOT.BAS
 
-To load an application type load followed by the application name in speech marks. For example:
+To load an application type **load** followed by the application name in speech marks. For example:
 
 ```basic
 load "TICTACTOE.BAS"
