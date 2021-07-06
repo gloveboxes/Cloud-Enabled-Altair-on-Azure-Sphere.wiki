@@ -99,19 +99,22 @@ The disk loader will run and will load CP/M from (virtual) disk 1 aka Disk A:.
         This will start load up CP/M.
 
 
-## Avnet starter kit with the 4x4 keypad and 8x8 LED panel Clicks
+## Avnet starter kit with the 4x4 keypad
 
-The 4x4 keypad has two modes of operation that can be selected by pressing **Button B** on the Avnet Azure Sphere starter kit.  
+The 4x4 keypad has two modes of operation, command mode, and input mode. The modes are selected by pressing **Button B** on the Avnet Azure Sphere starter kit. If you have the 8x8 LED Click panel then **C** or **I** will briefly be displayed on the panel. 
 
-The two operation modes are:
-* Command Mode: In this mode the buttons take on the role of the command switches on the Altair. In this mode you have access to CPU STOP, CPU RUN, SINGLE STEP, EXAMINE, EXAMINE NEXT, DEPOSIT, and DEPOSIT NEXT.
-* Input Mode: Input data bus and address bus values.
-
-| 4x4 Command Mode | 4x4 Input Mode | 8x8 Status LEDs
-|------------|--------------|--------------|
-| ![The illustration shows an example of the GitHub action running.](media/altair-command-mode-buttons.png)      | ![The illustration shows an example of the GitHub action running.](media/altair-input-mode-buttons.png)        | ![The illustration shows an example of the GitHub action running.](media/altair-click-panel-leds.png) |
+### Command Mode
 
 
+In **Command Mode**, the buttons take on the role of the command switches on the Altair. In this mode you have access to CPU STOP, CPU RUN, SINGLE STEP, EXAMINE, EXAMINE NEXT, DEPOSIT, and DEPOSIT NEXT. 
+
+![The illustration shows an example of the GitHub action running.](media/altair-command-mode-buttons.png)|
+
+### Input Mode
+
+In **Input Mode**, the buttons take on the role of setting bit values on the data bus and address bus.
+
+![The illustration shows an example of the GitHub action running.](media/altair-input-mode-buttons.png) 
 
 
 
