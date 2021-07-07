@@ -92,17 +92,17 @@ CP/M, originally standing for Control Program/Monitor and later Control Program 
 [CP/M Reference Manual](http://www.cpm.z80.de/manuals/cpm22-m.pdf)
 
 
-### WordStar Text Editor
+### Word-Master Text Editor
 
-The CP/M disk image includes the WordStar text editor. WordStar is a character based text editor and you must switch the Web Terminal to **Character Mode**. In Character Mode, the Web Terminal sends each character you type as an individual MQTT message to the Altair emulator, not very efficient, but required to use WordStar. 
+The CP/M disk image includes the Word-Master text editor. Word-Master is a character based text editor and you must switch the Web Terminal to **Character Mode**. In Character Mode, the Web Terminal sends each character you type as an individual MQTT message to the Altair emulator, it is not very efficient, but it is required to use Word-Master. 
 
-To toggle between **Line input mode** and **Character input mode** press <kbd>ctrl+L</kbd>. When you have finished using WordStar switch back to **Line input mode** as the Web Terminal communications over MQTT in "Line input mode" is much more efficient. 
+To toggle between **Line input mode** and **Character input mode** press <kbd>ctrl+L</kbd>. When you have finished using Word-Master switch back to **Line input mode** as the Web Terminal communications over MQTT in "Line input mode" is much more efficient. 
 
-![Altair Web Terminal Architecture ](media/wordstar-character-mode.png)
+![Altair Web Terminal Architecture ](media/word-master-character-mode.png)
 
-View the [WordStar user's guide](resources/WordStar_3_General_Information.pdf?azure-portal=true).
+View the [Word-Master user's guide](resources/Word-Master_Manual.pdf?azure-portal=true).
 
-The following is a summary of the ctrl characters used by WordStar sourced from the [Experiencing the Altair 8800](https://glasstty.com/?p=1235) blog.
+The following is a summary of the ctrl characters used by Word-Master sourced from the [Experiencing the Altair 8800](https://glasstty.com/?p=1235) blog.
 
 ```text
 VIDEO MODE SUMMARY
@@ -124,12 +124,12 @@ VIDEO MODE SUMMARY
 
 ```
 
-#### WordStar key mappings
+#### Word-Master key mappings
 
 When the Web Terminal in operating the **Character input mode** the following keyboard mappings will improve your editing experience.
 
 ```text
-Keyboard                WordStar Ctrl Sequence
+Keyboard                Word-Master Ctrl Sequence
 ----------------------------------------------
 Insert                  ^O   INSERTION ON/OFF
 Delete                  ^G   DELETE CHR RIGHT
