@@ -17,8 +17,17 @@ From terminal window:
 1. Navigate to **AltairPY_virtual_disk_server** directory.
 1. Start the Python Virtual Disk Server
 
+    On Windows start as follows:
+
     ```bash
-    python3 PyDiskSvr.py --channelid <YOUR DEVICE CHANNEL ID FROM IOT CENTRAL>
+    python PyDiskSvr.py -b test.mosquitto.org -c <YOUR DEVICE CHANNEL ID FROM IOT CENTRAL>
     ```
+    
+    On Linux start as follows:
+
+    ```bash
+    python3 PyDiskSvr.py -b test.mosquitto.org -c <YOUR DEVICE CHANNEL ID FROM IOT CENTRAL>
+    ```
+    
 1. Leave the PyDiskSvr Python application running in the background.
 

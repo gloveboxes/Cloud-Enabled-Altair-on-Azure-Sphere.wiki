@@ -3,62 +3,138 @@
 
 ## Starting CPM
 
-There are three ways that you can boot up CP/M depending on your hardware configuration.
+There are a number of ways that you can boot up CP/M depending on your hardware configuration.
 
-When the Altair emulator starts it loads Altair 8k Basic at address 0x0000 and the disk image loader at address 0xff00 HEX (111111110000000 Binary).
-To load CP/M we are going to set the CPU instruction pointer to 0xff00 HEX and tell the CPU to run the code from that address.
-The disk loader will run and will load CP/M from (virtual) disk 1 aka Disk A:.
+When the Altair emulator starts it loads Altair 8k Basic at address 0x0000 and the diskette loader at address 0xff00 HEX (111111110000000 Binary). 
 
-### For all hardware configurations
+To load CP/M we are going to set the CPU instruction pointer to 0xff00 HEX and tell the CPU to run the code from that address. The disk loader will run and will load CP/M from (virtual) disk 1 aka Disk A:.
 
-1. Enter CPU Monitor Mode.
+### For all hardware configurations  
 
-    1. In the Web Terminal, press Ctrl+M. This will stop the CPU and you will now be in CPU Monitor Mode.
-    1. Press **Button A** on the Azure Sphere. CP/M will load.
+### Press Button A
 
-    For the more adventurous:
+This is the simplest way to boot CP/M. This button is wired to **CPU STOP**, sets the CPU instruction pointer to 0xFF00, does an **EXAMINE**, the **CPU RUN**.
 
-    1. In the Web Terminal, press Ctrl+M. This will stop the CPU and you will now be in CPU Monitor Mode. 
-    1. Now set the CPU instruction pointer to 0xff00 HEX (111111110000000 Binary).
-    
-        1. Type the following:
-    
-            ```text
-            1111111100000000
-            ```
-    
-        1. Set the CPU current instruction pointer with the EXAMINE (e) command.
-    
-            ```text
-            e
-            ````
+Depending on the state of the Altair emulator you may need to press Button A twice.
 
-    1. Then press Ctrl+M to exit CPU Monitor Mode and start the CPU running.
+CP/M will load with the following response.
 
-        This will start load up CP/M.
+```text
+63K CP/M
+Version 2.2mits (07/28/80)
+Copyright 1980 by Burcon Inc.
 
+A>
+```
 
-## Avnet starter kit with the 4x4 keypad and 8x8 LED panel clicks 
+### From the Web Terminal and the CPU Monitor
 
+1. press <kbd>Ctrl+M</kbd> to enter CPU Monitor Mode.
+1. Type 1111111100000000 followed by Enter
+1. Type **e** (for EXAMIME) followed by Enter
+1. press <kbd>Ctrl+M</kbd> to exit CPU Monitor Mode.
 
-1. Press the **CPU Stop** button
-1. Press **Button A** on the Azure Sphere board to enter Input Mode
-1. Using the keypad you need to turn off all the LED on the bottom row of the 8x8 LED click and turn on all the LEDs on the second the bottom row of the 8x8 LED click. 
-1. Press **Button A** to return to Command Mode
-1. Press the **Examine** button
+CP/M will load with the following response.
 
+```text
+63K CP/M
+Version 2.2mits (07/28/80)
+Copyright 1980 by Burcon Inc.
 
+A>
+```
 
+### The Avnet Starter Kit with the 4x4 Key Click
 
+1. Press **STOP CPU**.
+1. Press **Button B** on the Avnet Stater kit to switch to **Input** mode.
+1. Press buttons **15, 14, 13, 12, 11, 10, 9, 8** to set address 0xff00.
+1. Press **EXAMINE** to set the CPU instruction pointer.
+1. Press **STOP RUN**.
 
+CP/M will load with the following response.
 
+```text
+63K CP/M
+Version 2.2mits (07/28/80)
+Copyright 1980 by Burcon Inc.
+
+A>
+```
+
+### The Altair Front Panel
+
+Follow along:
+
+1. Flick the **STOP** switch.
+1. Turn on address/data bus switches **15, 14, 13, 12, 11, 10, 9, 8** to set address 0xff00.
+1. Flick the **EXAMINE** switch to set the CPU instruction pointer.
+1. Flick the **RUN** switch.
+
+CP/M will load with the following response.
+
+```text
+63K CP/M
+Version 2.2mits (07/28/80)
+Copyright 1980 by Burcon Inc.
+
+A>
+```
+
+## A bit about CP/M
+
+This is quick introduction to CP/M from the [CP/M Wikipedia article](https://en.wikipedia.org/wiki/CP/M).
+
+CP/M, originally standing for Control Program/Monitor and later Control Program for Microcomputers,is a mass-market operating system created in 1974 for Intel 8080/85-based microcomputers by Gary Kildall of Digital Research, Inc. Initially confined to single-tasking on 8-bit processors and no more than 64 kilobytes of memory, later versions of CP/M added multi-user variations and were migrated to 16-bit processors.
+
+### CP/M Reference Manual
 
 [CP/M Reference Manual](http://www.cpm.z80.de/manuals/cpm22-m.pdf)
 
-### Virtual Disk Server
 
-## CPU Monitor Mode
+### WordStar Text Editor
 
-## WordStar
+The CP/M disk image includes the WordStar text editor. WordStar is a character based text editor and you must switch the Web Terminal to **Character Mode**. In Character Mode, the Web Terminal sends each character you type as an individual MQTT message to the Altair emulator, not very efficient, but required to use WordStar. 
 
-### Web Terminal Line mode and Character mode
+To toggle between **Line input mode** and **Character input mode** press <kbd>ctrl+L</kbd>. When you have finished using WordStar switch back to **Line input mode** as the Web Terminal communications over MQTT in "Line input mode" is much more efficient. 
+
+![Altair Web Terminal Architecture ](media/wordstar-character-mode.png)
+
+View the [WordStar user's guide](resources/WordStar_3_General_Information.pdf?azure-portal=true).
+
+The following is a summary of the ctrl characters used by WordStar sourced from the [Experiencing the Altair 8800](https://glasstty.com/?p=1235) blog.
+
+```text
+VIDEO MODE SUMMARY
+
+^O   INSERTION ON/OFF           RUB  DELETE CHR LEFT
+^S   CURSOR LEFT CHAR           ^G   DELETE CHR RIGHT
+^D   CURSOR RIGHT CHAR          ^\   DELETE WORD LEFT
+^A   CURSOR LEFT WORD           ^T   DELETE WORD RIGHT
+^F   CURSOR RIGHT WORD          ^U   DELETE LINE LEFT
+^Q   CURSOR RIGHT TAB           ^K   DELETE LINE RIGHT
+^E   CURSOR UP LINE             ^Y   DELETE WHOLE LINE
+^X   CURSOR DOWN LINE           ^I   PUT TAB IN FILE
+^^   CURSOR TOP/BOT SCREEN      ^N   PUT CRLF IN FILE
+^B   CURSOR RIGHT/LEFT LINE     ^@   DO NEXT CHR 4X
+^W   FILE DOWN 1 LINE           ^P   NEXT CHR IN FILE
+^Z   FILE UP 1 LINE             ^V   NEXT CHR(S) TO VIDEO
+^R   FILE DOWN SCREEN           ESC  EXIT VIDEO MODE
+^C   FILE UP SCREEN             ^J   DISPLAY THIS
+
+```
+
+#### WordStar key mappings
+
+When the Web Terminal in operating the **Character input mode** the following keyboard mappings will improve your editing experience.
+
+```text
+Keyboard                WordStar Ctrl Sequence
+----------------------------------------------
+Insert                  ^O   INSERTION ON/OFF
+Delete                  ^G   DELETE CHR RIGHT
+Cursor Left             ^S   CURSOR LEFT CHAR   
+Cursor Right            ^D   CURSOR RIGHT CHAR
+Cursor Up               ^E   CURSOR UP LINE 
+Cursor Down             ^X   CURSOR DOWN LINE               
+```
