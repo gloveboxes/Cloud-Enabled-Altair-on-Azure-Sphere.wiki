@@ -138,3 +138,79 @@ Cursor Right            ^D   CURSOR RIGHT CHAR
 Cursor Up               ^E   CURSOR UP LINE 
 Cursor Down             ^X   CURSOR DOWN LINE               
 ```
+
+## Compiling ASM applications
+
+The CP/M disk image includes a simple assembler application. Follow these steps to edit and assemble and load the demo file.
+
+### Step 1: Copy the demo app to the B: drive
+
+Copy the **demo.asm** file to the read/write B: drive using the **pip** command.
+
+```bash
+pip b:=a:demo.asm
+```
+
+### Step 2: Edit the demo.asm file with Word-Master
+
+```bash
+a:wm b:demo.asm
+```
+
+### Step 3: Assemble the demo.asm file
+
+```bash
+a:asm b:demo
+```
+
+### Step 4: Load and Link the assembled code
+
+```bash
+a:load b:demo
+```
+
+### Step 4: Run the application
+
+```bash
+b:demo
+```
+
+## Compiling C applications
+
+The CP/M disk image includes a simple C application. Follow these steps to edit and compile and link the hw.c (helloworld) file.
+
+### Step 1: Copy the hw.c source code to the B: drive
+
+Copy the **hw.c** file to the read/write B: drive using the **pip** command.
+
+```bash
+pip b:=a:hw.c
+```
+
+### Step 2: Edit the hw.c file with Word-Master
+
+```bash
+a:wm b:hw.c
+```
+
+### Step 3: Compile the hw.c file
+
+```bash
+a:cc hw
+```
+
+### Step 4: Link the hw app
+
+```bash
+a:clink hw
+```
+
+### Step 4: Run the application
+
+```bash
+b:hw
+```
+
+### Step 5: Stop the hw application running
+
+To stop the application press <kbd>ctrl+c</kbd>
