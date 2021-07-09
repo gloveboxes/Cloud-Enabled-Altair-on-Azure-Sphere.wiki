@@ -2,7 +2,7 @@ In this exercise, you will learn how install your own Mosquitto MQTT Broker. Thi
 
 ## Where to install
 
-You can set up private instance of the Mosquitto MQTT broker and run in an Azure Virtual Machine which will allow you to securely connect to your Azure Sphere from any location.
+You can set up a private instance of the Mosquitto MQTT broker and run in an Azure Virtual Machine which will allow you to securely connect to your Azure Sphere from any location.
 
 We will set up certificates for MQTT over TLS, and the easiest and free way is to use self-signed CA (Certificate Authority) certificate and create client keys signed by your own CA certificate.
 
@@ -10,7 +10,7 @@ We will set up certificates for MQTT over TLS, and the easiest and free way is t
 
 1. The Mosquitto MQTT Broker.
 2. Certificate tools.
-3. Lets Encrypt support.
+3. Let's Encrypt support.
 
 You can download the Mosquitto MQTT Broker from the [Mosquitto download page](https://mosquitto.org/download/)
 
@@ -20,7 +20,7 @@ Installing the Mosquitto MQTT Broker on Linux is the easiest option as most pack
 
 ## Installing a Mosquitto MQTT Broker on an Ubuntu Server Virtual Machine on Azure
 
-Follow these steps to set up an Azure Virtual Machine running Ubuntu 20.04 LTS. The workload is very light and can be run on a **General purpose B1 SKU** which costs approximately 0.0023 USD/hr and of course you can shut the Virtual Machine down when you are not using it.
+Follow these steps to set up an Azure Virtual Machine running Ubuntu 20.04 LTS. The workload is very light and can be run on a **General purpose B1 SKU** which costs approximately 0.0023 USD/hr and of course, you can shut the Virtual Machine down when you are not using it.
 
 The following article is a great guide to installing an [Ubuntu Server on Azure](https://k21academy.com/microsoft-azure/az-104/az-104-create-and-connect-an-ubuntu-virtual-machine-in-azure/).
 
@@ -28,7 +28,7 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 
 1. Open the Azure Portal. From the main **burger menu**, select **create a resource**.
 1. Search for **Virtual machine**, and click create.
-1. Create a resource group, name your virtual machine, select location, the image **Ubuntu Server 20.04 LTS Gen 1**, and set size to **Standard_B1ls - 1 vcpu, 0.5 GIB memory**, select **SSH public key**
+1. Create a resource group, name your virtual machine, select location, the image **Ubuntu Server 20.04 LTS Gen 1**, and set the size to **Standard_B1ls - 1 vcpu, 0.5 GIB memory**, select **SSH public key**
 1. Click **Next: Disks >** and select **Standard HDD**.
 1. Click **Review + create**
 1. Download the SSH private key and store in your ~/.shh folder.
@@ -41,11 +41,11 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 1. Click **Save**.
 1. Click your browser **back** button to return to the Virtual Machine **Overview** blade.
 1. Copy the DNS name to notepad as you will need this name when configuring certificates.
-1. Click the **Networking** blade set up inbound port rules with using the **Add inbound port rule** button. Add the following rules:
+1. Click the **Networking** blade to set up inbound port rules using the **Add inbound port rule** button. Add the following rules:
 
     | Destination Port  | Protocol     | Name   | Priority  | Description     |
     | --- | --- | --- | --- | --- |
-    |  80     | TCP    | Port_80     | 320 | Lets Encrypt certificate renewal |
+    |  80     | TCP    | Port_80     | 320 | Let's Encrypt certificate renewal |
     |  8884   |  TCP   | Port_8884   | 321 | MQTT, encrypted, client certificate required  |
     |  8091   |  TCP   | Port_8091   | 322 | MQTT over WebSockets, encrypted, authenticated   |
 
@@ -72,7 +72,7 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 1. Apply any OS updates.
 
     ```bash
-    sudo apt update && sudo apt -y upgrade
+    sudo apt update && sudo apt -y upgrade && sudo pip3 install paho-mqtt
     ```
 
 1. Install the required software
@@ -139,9 +139,9 @@ The following steps are required to set up certificates to secure the communicat
 
 ### Step 7: Install Lets Encrypt
 
-[Let's Encrypt](https://letsencrypt.org/) is a nonprofit Certificate Authority providing TLS certificates to 260 million websites. We are are going to use a free Let's Encrypt certificate to secure the MQTT messages between the Web Terminal and the Mosquitto MQTT Broker.
+[Let's Encrypt](https://letsencrypt.org/) is a nonprofit Certificate Authority providing TLS certificates to 260 million websites. We are going to use a free Let's Encrypt certificate to secure the MQTT messages between the Web Terminal and the Mosquitto MQTT Broker.
 
-We are going to install the **Certbot** ACME client on the Ubuntu Server. Lets Encrypt issued certificate expire after 6 months. The Certbot ensures the certificates are updated before they expire.
+We are going to install the **Certbot** ACME client on the Ubuntu Server. Let's Encrypt issued certificates expire after 6 months. The Certbot ensures the certificates are updated before they expire.
 
 The following are the [instructions for installing the Certbot on Ubuntu](https://certbot.eff.org/lets-encrypt/ubuntufocal-other).
 
@@ -172,9 +172,9 @@ The following are the [instructions for installing the Certbot on Ubuntu](https:
 
 ### Step 8: Create the Web Terminal username and password
 
-The Web Terminal will use the Let's Encrpty certificate to encrypt MQTT traffic over the internet but it will also need to authenticate.  We need to create a Mosquitto username and password. Note, be sure to note down the username and password as you will need to configure the Web Terminal with the username and password you create.
+The Web Terminal will use the Let's Encrypt certificate to encrypt MQTT traffic over the internet but it will also need to authenticate.  We need to create a Mosquitto username and password. Note, be sure to note down the username and password as you will need to configure the Web Terminal with the username and password you create.
 
-The following command will create a password file and will prompt you for a password for the **WebTerminal** username.
+The following command will create a password file and will prompt you to enter a password for the **WebTerminal** username.
 
 1. Run the mosquitto password command.
 
@@ -208,13 +208,13 @@ We need to tell the Mosquitto Broker what ports to listen on and where the certi
     password_file /etc/mosquitto/passwd
     allow_anonymous false
     protocol websockets
-    certfile /etc/letsencrypt/live/mosquitto-broker.australiaeast.cloudapp.azure.com/cert.pem
-    cafile /etc/letsencrypt/live/mosquitto-broker.australiaeast.cloudapp.azure.com/chain.pem
-    keyfile /etc/letsencrypt/live/mosquitto-broker.australiaeast.cloudapp.azure.com/privkey.pem
+    certfile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/cert.pem
+    cafile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/chain.pem
+    keyfile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/privkey.pem
     EOL
     ```
 
-1. Update the YOUR_DOMAIN_NAME place holder with the domain name of your server using the Linux **sed** command.
+1. Update the YOUR_DOMAIN_NAME placeholder with the domain name of your server using the Linux **sed** command.
 
     ```bash
     sudo sed -i "s/YOUR_DOMAIN_NAME/$CommonName/g" /etc/mosquitto/conf.d/default.conf
@@ -222,7 +222,7 @@ We need to tell the Mosquitto Broker what ports to listen on and where the certi
 
 ### Step 9: Test the Mosquitto Broker
 
-A useful trouble shotting tip for the Mosquitto Broker is to start up in interactive mode to ensure there are no issues.
+A useful troubleshooting tip for the Mosquitto Broker is to start up in interactive mode to ensure there are no issues.
 
 1. We need to stop Mosquitto first then start in interactive mode. Press <kbd>ctrl+c</kbd> to exit Mosquitto interactive mode.
 
@@ -230,8 +230,34 @@ A useful trouble shotting tip for the Mosquitto Broker is to start up in interac
     sudo systemctl stop mosquitto && sudo mosquitto -c /etc/mosquitto/conf.d/default.conf
     ```
 
-2. Reconfigure the Web Terminal configuration
+2. Update the Web Terminal configuration
 
+    Open the Altair Web Terminal project
+
+    1. Start Visual Studio Code.
+    1. From the Visual Studio Code main menu, click **File**, then **Open folder**.
+    1. Open the **Cloud-Enabled-Altair-on-Azure-Sphere** folder you cloned or downloaded.
+    1. Open the **Altair_Web_Terminal** folder.
+    1. Click **Select Folder** or the **OK** button to open the project.
+
+    Update the **local.settings.json** file.
+
+    1. Navigate to the Altair Web Terminal **api** folder.
+    1. Open the **local.settings.json** file.
+    1. Update the properties:
+        * "MQTT_BROKER": "THE_DNS_NAME_OF_YOUR_VIRTUAL_MACHINE",
+        * "MQTT_PASSWORD": "YOUR_WebTerminal_USERNAME_PASSWORD"
+
+
+    Upload the Altair Web Terminal local settings
+
+    1. Still in Visual Studio Code, press <kbd>F1</kbd>
+    1. Type **static local**, and select **Azure Static Web Apps: Upload Local Settings...**.
+    1. Select your subscription.
+    1. Select the **Static Web App**. Enter the name your created **AltairWebTerminal**.
+    1. Select environment. Enter **Production**.
+
+    The setting will then be uploaded.
 
 3. Start the Web Terminal and **Connect**
 
@@ -251,16 +277,19 @@ A useful trouble shotting tip for the Mosquitto Broker is to start up in interac
 
 We need to update the Altair emulator to connect to our new and secured Mosquitto MQTT Broker.
 
-1. Copy the new CA and Client certificates to the Altair emulator certs folder. The easiest way is from the file explorer navigate to the certs folder and open a new terminal window.
-1. From the terminal window we will run the **scp* to copy the certificates from our Mosquitto Virtual Machine to the certs folder. The following command assumes you copied your Virtual Machine private key to the ~/.ssh folder.
+1. Copy the new CA and Client certificates to the Altair emulator certs folder. The easiest way is from the file explorer. Navigate to the certs folder and open a new Terminal/Powershell window.
+1. From the terminal window, we will run the **scp* to copy the certificates from our Mosquitto Virtual Machine to the certs folder. The following command assumes you copied your Virtual Machine private key to the ~/.ssh folder.
 
     ```bash
     scp -i ~/.ssh/<your_private_key>.pem <username>@<host_dns_name>:~/mosquitto_certs/* .
     ```
-1. Open the Altair emulator project in Visual Studio and update the cmakelists.txt file with the dns name of your Mosquitto broker and CA Certificate name.
 
-1. Add your Virtual Machine domain name to the app_manifest.json AllowedConnections section. You can replace the existing entry for test.mosquitto.org as you will no longer be using that endpoint.
+1. Open the Altair emulator project in Visual Studio and update the **ALTAIR_MQTT_HOST** definition in the CMakeLists.txt file with the dns name of your Mosquitto broker.
 
+    ```cmake
+    add_compile_definitions(ALTAIR_MQTT_HOST="REPLACE_WITH_YOUR_VIRTIAL_MACHINE_DNS_NAME")    ```
+
+1. Add your Virtual Machine domain name to the app_manifest.json AllowedConnections section. You should remove the existing entry for test.mosquitto.org as you will no longer be using that endpoint.
 1. Redeploy the Altair emulator to the Azure Sphere.
 1. Check the Web Terminal, you should see the Altair emulator prompt to enter **MEMORY SIZE**.
 1. Check the output from the Mosquitto Broker running in interactive mode. It should look similar to the following.
@@ -287,28 +316,21 @@ We need to update the Altair emulator to connect to our new and secured Mosquitt
 
 ### Step 12: Run the Python Virtual Disk Server in the Virtual Machine
 
-Running the Python Virtual Disk Server in the Virtual machine will significantly improve performance as it eliminates the round trip to the MQTT server.
+Running the Python Virtual Disk Server in the Virtual machine will significantly improve performance as it eliminates the round trip to the MQTT server from your desktop.
 
-1. Clone the Cloud enable Altair project to the Virtual machine.
+1. Clone the Cloud Enabled Altair project to the Virtual machine.
 
     ```bash
     cd ~/ && git clone --depth 1 https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere.git
-    ```
-
-1. Install the Python paho-mqtt library globally.
-
-    ```bash
-    sudo pip3 install paho-mqtt
     ```
 
 ### Step 13: Autostart the Virtual Disk Server
 
     ```
     sudo chmod 744 ~/Cloud-Enabled-Altair-on-Azure-Sphere/AltairPY_virtual_disk_server/pyvdisk.sh
-    sudo chmod 664 ~/Cloud-Enabled-Altair-on-Azure-Sphere/AltairPY_virtual_disk_server/pyvdisk.service
     ```
 
-1. Install the Python Virtual Disk Server into the /opt directory.
+1. Copy the Python Virtual Disk Server into the /opt directory.
 
     ```bash
     sudo cp -r ~/Cloud-Enabled-Altair-on-Azure-Sphere/AltairPY_virtual_disk_server /opt/pyvdisk
@@ -320,7 +342,7 @@ Running the Python Virtual Disk Server in the Virtual machine will significantly
     sudo cp ~/Cloud-Enabled-Altair-on-Azure-Sphere/AltairPY_virtual_disk_server/pyvdisk.service /etc/systemd/system
     ```
 
-1. Reload units.
+1. Reload systemd units.
 
     ```bash
     sudo systemctl daemon-reload
@@ -329,10 +351,16 @@ Running the Python Virtual Disk Server in the Virtual machine will significantly
 1. Start Python Virtual Disk Service
 
     ```bash
+    sudo systemctl start pyvdisk.service
+    ```
+
+1. Check the status of the Python Virtual Disk Service
+
+    ```bash
     sudo systemctl status pyvdisk.service
     ```
 
-## Trouble shooting
+## Troubleshooting
 
 The **mosquitto_pub** and **mosquitto_sub** tools are very useful to test the certificates.
 
