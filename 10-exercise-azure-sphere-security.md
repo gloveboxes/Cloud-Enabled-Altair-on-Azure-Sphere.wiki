@@ -4,10 +4,10 @@ In this exercise, we'll secure an Azure Sphere application
 
 1. Open the command prompt.
 
-2. Navigate to the **azure-sphere-samples** directory. You cloned the Azure Sphere samples repository when you set up the development environment.
+2. Navigate to the **azure-sphere-samples** folder. You cloned the Azure Sphere samples repository when you set up the development environment.
 
-   - On Windows, navigate to the **Samples\AzureIoT\Tools\win-x64** directory.
-   - On Linux, navigate to the **Samples/AzureIoT/Tools/linux-x64** directory. On Linux, you may need to explicitly set execution permissions for the **ShowIoTCentralConfig** tool. From a terminal, run `chmod +x ShowIoTCentralConfig` to add execution permissions for the tool.
+   - On Windows, navigate to the **Samples\AzureIoT\Tools\win-x64** folder.
+   - On Linux, navigate to the **Samples/AzureIoT/Tools/linux-x64** folder. On Linux, you may need to explicitly set execution permissions for the **ShowIoTCentralConfig** tool. From a terminal, run `chmod +x ShowIoTCentralConfig` to add execution permissions for the tool.
 
 3. When you run the **ShowIoTCentralConfig** tool, you will be prompted for the following information:
 

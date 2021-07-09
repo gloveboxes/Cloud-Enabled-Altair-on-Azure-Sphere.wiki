@@ -38,7 +38,7 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
    azsphere login
    ```
 
-3. Make a note of the current directory. You'll need the name of this directory in the next step.
+3. Make a note of the current folder. You'll need the name of this folder in the next step.
 
 4. Download the certificate authority (CA) certificate for your Azure Sphere tenant:
 
@@ -63,7 +63,7 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 1. Click **+ Manage primary**.
 
-2. Click the folder icon next to the **Primary** box and navigate to the directory where you downloaded the certificate. If you don't see the .cer file in the list, make sure that the view filter is set to **All files (*)**. Select the certificate and then click the gear icon next to the **Primary** box.
+2. Click the folder icon next to the **Primary** box and navigate to the folder where you downloaded the certificate. If you don't see the .cer file in the list, make sure that the view filter is set to **All files (*)**. Select the certificate and then click the gear icon next to the **Primary** box.
 
 3. The **Primary Certificate** dialog box appears. The **Subject** and **Thumbprint** fields contain information about the current Azure Sphere tenant and primary root certificate.
 

@@ -14,7 +14,7 @@ Disk sectors reads and writes for drive B: are redirected over MQTT to the Mosqu
 From terminal window:
 
 1. Ensure Python3 is installed on your computer. You can install from [Python.org](www.python.org)
-1. Navigate to **AltairPY_virtual_disk_server** directory.
+1. Navigate to **AltairPY_virtual_disk_server** folder.
 1. Start the Python Virtual Disk Server
 
     On Windows start as follows:

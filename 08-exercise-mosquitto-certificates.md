@@ -12,7 +12,9 @@ For Windows users either download ```openssl``` from [openssl.org](https://wiki.
 
 ### Download the Mosquitto Certificate Authority certificate
 
-Download the Mosquitto Certificate Authority certificate [mosquitto.org.crt (PEM format)](https://test.mosquitto.org/) and copy it into the AltairHL_emulator\certs folder.
+1. Download the Mosquitto Certificate Authority certificate [mosquitto.org.crt (PEM format)](https://test.mosquitto.org/).
+1. Rename the **mosquitto.org.crt** file to **ca.crt**.
+1. Copy the **ca.crt** file to the **AltairHL_emulator\certs** folder.
 
 ### Generate the client certificates with openssl
 
@@ -40,6 +42,6 @@ When you have completed the certificate step you should have **three** certifica
 
 They will be named:
 
-1. mosquitto.org.crt
+1. ca.crt
 2. client.key
 3. client.crt

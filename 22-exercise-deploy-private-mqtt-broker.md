@@ -2,11 +2,9 @@ In this exercise, you will learn how install your own Mosquitto MQTT Broker. Thi
 
 ## Where to install
 
-The Mosquitto MQTT broker can be installed in a number of locations including:
+You can set up private instance of the Mosquitto MQTT broker and run in an Azure Virtual Machine which will allow you to securely connect to your Azure Sphere from any location.
 
-1. Your desktop computer if you are running Linux or Windows 
-2. On a device like a Raspberry Pi
-3. In a Virtual Machine running in a public cloud provider like Azure.
+We will set up certificates for MQTT over TLS, and the easiest and free way is to use self-signed CA (Certificate Authority) certificate and create client keys signed by your own CA certificate.
 
 ## What to install
 
@@ -20,41 +18,308 @@ You can download the Mosquitto MQTT Broker from the [Mosquitto download page](ht
 
 Installing the Mosquitto MQTT Broker on Linux is the easiest option as most package managers have the latest builds included.
 
-You can install into a Virtual Machine running Ubuntu on Azure or a device like a Raspberry Pi running Raspberry Pi OS or Ubuntu.
-
 ## Installing a Mosquitto MQTT Broker on an Ubuntu Server Virtual Machine on Azure
 
-If you are installing an Ubuntu Server in Azure then install Ubuntu Server 20.04 LTS. The workload is very very light and you will only need a General purpose B1 SKU which costs approximately $US2.50 per month.
+Follow these steps to set up an Azure Virtual Machine running Ubuntu 20.04 LTS. The workload is very light and can be run on a **General purpose B1 SKU** which costs approximately 0.0023 USD/hr and of course you can shut the Virtual Machine down when you are not using it.
 
 The following article is a great guide to installing an [Ubuntu Server on Azure](https://k21academy.com/microsoft-azure/az-104/az-104-create-and-connect-an-ubuntu-virtual-machine-in-azure/).
 
-## Installing a Mosquitto MQTT Broker on a Raspberry Pi
+### Step 1: Create a Ubuntu Virtual Server
 
-You can install the Mosquitto MQTT Broker on Raspberry Pi running Raspberry Pi OS or Ubuntu. 
+1. Open the Azure Portal. From the main **burger menu**, select **create a resource**.
+1. Search for **Virtual machine**, and click create.
+1. Create a resource group, name your virtual machine, select location, the image **Ubuntu Server 20.04 LTS Gen 1**, and set size to **Standard_B1ls - 1 vcpu, 0.5 GIB memory**, select **SSH public key**
+1. Click **Next: Disks >** and select **Standard HDD**.
+1. Click **Review + create**
+1. Download the SSH private key and store in your ~/.shh folder.
+1. It takes about a minute to deploy the Virtual Machine.
 
-Follow the following guides to get started:
+### Step 2: Configure the Virtual Machine
 
-* [How to install Ubuntu Server on your Raspberry Pi](https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview)
-* [Raspberry Pi OS Standard Installation](https://www.raspberrypi.org/documentation/installation/)
+1. Click **Go to resource**.
+1. Click DNS name **Not configured** and set up the DNS name and set the desired **idle timeout**.
+1. Click **Save**.
+1. Click your browser **back** button to return to the Virtual Machine **Overview** blade.
+1. Copy the DNS name to notepad as you will need this name when configuring certificates.
+1. Click the **Networking** blade set up inbound port rules with using the **Add inbound port rule** button. Add the following rules:
 
-## Installing the Mosquitto MQTT Broker
+    | Destination Port  | Protocol     | Name   | Priority  | Description     |
+    | --- | --- | --- | --- | --- |
+    |  80     | TCP    | Port_80     | 320 | Lets Encrypt certificate renewal |
+    |  8884   |  TCP   | Port_8884   | 321 | MQTT, encrypted, client certificate required  |
+    |  8091   |  TCP   | Port_8091   | 322 | MQTT over WebSockets, encrypted, authenticated   |
 
-You can install the Mosquitto MQTT Broker and Client tools onto a Debian/Ubuntu Linux distrubution with the following command:
+### Step 3: Enable Just-in-time access
+
+1. Click the **Configuration** blade.
+1. Click **Enable just-in-time**.
+
+### Step 4: Connect to the Virtual Machine from your desktop
+
+1. Click the **Connect** blade.
+1. Set the **Source IP** to **My IP**
+1. Click **Request access**
+1. From your desktop **SSH** into the Virtual Machine.
+
+    ```bash
+    ssh -i <private key path> <username>@<host dns name>
+    ```
+
+    It might take a minute or two the first time you connect.
+
+### Step 5: Configure Ubuntu
+
+1. Apply any OS updates.
+
+    ```bash
+    sudo apt update && sudo apt -y upgrade
+    ```
+
+1. Install the required software
+
+    ```bash
+    sudo apt install -y mosquitto mosquitto-clients python3-pip
+    ```
+
+### Step 6: Secure the Mosquitto MQTT Broker
+
+The following steps are required to set up certificates to secure the communications between the Altair emulator and the Web Terminal.  The following will generate a self-signed certificate that is valid for 2 years (730 days).
+
+1. Create a bash CommonName variable set to the DNS name of your Ubuntu Server.
+
+    ```bash
+    CommonName=<Your Ubuntu Server DNS Name>
+    ```
+
+1. Create a temporary working folder
+
+    ```bash
+    mkdir -p ~/mosquitto_certs && cd ~/mosquitto_certs
+    ```
+
+1. Create the self-signed CA Certificate
+
+    When creating a self-signed CA certificate you can use the default value, **BUT**, the CN (Common Name) **MUST** match the DNS name of your server.
+
+    ```bash
+    openssl req -new -x509 -days 730 -nodes -extensions v3_ca -keyout ca.key -out ca.crt
+    ```
+
+1. Create the Server Certificate
+
+    ```bash
+    openssl genrsa -out server.key 2048 && \
+    openssl req -new -out server.csr -key server.key -subj "/CN=$CommonName" && \
+    openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 730 && \
+    openssl rsa -in server.key -out server.key
+    ```
+
+1. Generate the Mosquitto client certificates
+
+    ```bash
+    openssl genrsa -out client.key 2048 && \
+    openssl req -new -out client.csr -key client.key -subj "/CN=$CommonName" && \
+    openssl x509 -req -in client.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out client.crt -days 730 && \
+    openssl rsa -in client.key -out client.key
+    ```
+
+1. Grant read access to the keys
+
+    ```bash
+    sudo chmod a+r *.key
+    ```
+
+1. Copy certificates to the Mosquitto folder
+
+    ```bash
+    sudo cp ca.crt /etc/mosquitto/ca_certificates &&
+    sudo cp server.crt /etc/mosquitto/ca_certificates &&
+    sudo cp server.key /etc/mosquitto/ca_certificates
+    ```
+
+### Step 7: Install Lets Encrypt
+
+[Let's Encrypt](https://letsencrypt.org/) is a nonprofit Certificate Authority providing TLS certificates to 260 million websites. We are are going to use a free Let's Encrypt certificate to secure the MQTT messages between the Web Terminal and the Mosquitto MQTT Broker.
+
+We are going to install the **Certbot** ACME client on the Ubuntu Server. Lets Encrypt issued certificate expire after 6 months. The Certbot ensures the certificates are updated before they expire.
+
+The following are the [instructions for installing the Certbot on Ubuntu](https://certbot.eff.org/lets-encrypt/ubuntufocal-other).
+
+1. The following ensures snapd is up to date and installs Certbot. Copy and paste the complete block of commands into the SSH session and press Enter.
+
+    1. You will be prompted to enter your email address and confirm terms and conditions.
+    1. You will be prompted for the domain name of your server. You copied this to notepad.
+    1. The process takes around 5 minutes to complete.
+
+    ```bash
+    sudo snap install core; sudo snap refresh core && \
+    sudo snap install --classic certbot && \
+    sudo ln -s /snap/bin/certbot /usr/bin/certbot && \
+    sudo certbot certonly --standalone
+    ```
+
+    1. You can test the renewal process works with the following command.
+
+    ```bash
+    sudo certbot renew --dry-run
+    ```
+
+    1. You can view the Let's Encrypt certificates with the following command.
+
+    ```bash
+    sudo ls -all /etc/letsencrypt/live/$CommonName
+    ```
+
+### Step 8: Create the Web Terminal username and password
+
+The Web Terminal will use the Let's Encrpty certificate to encrypt MQTT traffic over the internet but it will also need to authenticate.  We need to create a Mosquitto username and password. Note, be sure to note down the username and password as you will need to configure the Web Terminal with the username and password you create.
+
+The following command will create a password file and will prompt you for a password for the **WebTerminal** username.
+
+1. Run the mosquitto password command.
+
+    ```bash
+    sudo mosquitto_passwd -c /etc/mosquitto/passwd WebTerminal
+    ```
+
+### Step 9: Configure Mosquitto MQTT Broker
+
+We need to tell the Mosquitto Broker what ports to listen on and where the certificates are.
+
+1. Run the following command to copy the following config to the /etc/mosquitto/conf.d/default.conf file.
+
+    ```bash
+    sudo sh -c "cat > /etc/mosquitto/conf.d/default.conf" << 'EOL'
+    allow_anonymous false
+    password_file /etc/mosquitto/passwd
+
+    listener 1883 localhost
+
+    listener 8884
+    cafile /etc/mosquitto/ca_certificates/ca.crt
+    keyfile /etc/mosquitto/ca_certificates/server.key
+    certfile /etc/mosquitto/ca_certificates/server.crt
+    require_certificate true
+    use_identity_as_username true
+    tls_version tlsv1.2
+
+    listener 8091
+    protocol websockets
+    certfile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/cert.pem
+    cafile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/chain.pem
+    keyfile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/privkey.pem
+    EOL
+    ```
+
+1. Update the YOUR_DOMAIN_NAME place holder with the domain name of your server using the Linux **sed** command.
+
+    ```bash
+    sudo sed -i "s/YOUR_DOMAIN_NAME/$CommonName/g" /etc/mosquitto/conf.d/default.conf
+    ```
+
+### Step 9: Test the Mosquitto Broker
+
+A useful trouble shotting tip for the Mosquitto Broker is to start up in interactive mode to ensure there are no issues.
+
+1. We need to stop Mosquitto first then start in interactive mode. Press <kbd>ctrl+c</kbd> to exit Mosquitto interactive mode.
+
+    ```bash
+    sudo systemctl stop mosquitto && sudo mosquitto -c /etc/mosquitto/conf.d/default.conf
+    ```
+
+2. Reconfigure the Web Terminal configuration
+
+
+3. Start the Web Terminal and **Connect**
+
+4. Observer the Mosquitto Broker interactive output. It will look similar to the following:
+
+    ```text
+    1625795690: mosquitto version 1.6.9 starting
+    1625795690: Config loaded from /etc/mosquitto/conf.d/default.conf.
+    1625795690: Opening ipv4 listen socket on port 1883.
+    1625795690: Opening ipv4 listen socket on port 8884.
+    1625795690: Opening ipv6 listen socket on port 8884.
+    1625795690: Opening websockets listen socket on port 8091.
+    1625795897: New client connected from ::ffff:133.233.133.233 as altair1625795897993 (p2, c1, k30, u'WebTerminal').
+    ```
+
+### Step 10: Update the Altair emulator configuration
+
+We need to update the Altair emulator to connect to our new and secured Mosquitto MQTT Broker.
+
+1. Copy the new CA and Client certificates to the Altair emulator certs folder. The easiest way is from the file explorer navigate to the certs folder and open a new terminal window.
+1. From the terminal window we will run the **scp* to copy the certificates from our Mosquitto Virtual Machine to the certs folder. The following command assumes you copied your Virtual Machine private key to the ~/.ssh folder.
+
+    ```bash
+    scp -i ~/.ssh/<your_private_key>.pem <username>@<host_dns_name>:~/mosquitto_certs/* .
+    ```
+1. Open the Altair emulator project in Visual Studio and update the cmakelists.txt file with the dns name of your Mosquitto broker and CA Certificate name.
+
+1. Add your Virtual Machine domain name to the app_manifest.json AllowedConnections section. You can replace the existing entry for test.mosquitto.org as you will no longer be using that endpoint.
+
+1. Redeploy the Altair emulator to the Azure Sphere.
+1. Check the Web Terminal, you should see the Altair emulator prompt to enter **MEMORY SIZE**.
+1. Check the output from the Mosquitto Broker running in interactive mode. It should look similar to the following.
+
+    ```text
+    1625797134: mosquitto version 1.6.9 starting
+    1625797134: Config loaded from /etc/mosquitto/conf.d/default.conf.
+    1625797134: Opening ipv4 listen socket on port 1883.
+    1625797134: Opening ipv4 listen socket on port 8884.
+    1625797134: Opening ipv6 listen socket on port 8884.
+    1625797134: Opening websockets listen socket on port 8091.
+    1625797263: New client connected from ::ffff:133.233.133.233 as altair1625797264017 (p2, c1, k30, u'WebTerminal').
+    1625797626: New connection from 133.233.133.233 on port 8884.
+    1625797627: New client connected from 133.233.133.233 as altair1234567 (p2, c1, k60, u'your-domain-name.australiaeast.cloudapp.azure.com').
+
+### Step 11: Start the Mosquitto MQTT Broker in daemon/service mode
+
+1. Stop the interactive instance of the Mosquitto Broker with <kbd>ctrl+c</kbd>.
+1. Start the Mosquitto broker in daemon mode.
+
+    ```bash
+    sudo systemctl enable mosquitto && sudo systemctl start mosquitto
+    ```
+
+### Step 12: Run the Python Virtual Disk Server in the Virtual Machine
+
+Running the Python Virtual Disk Server in the Virtual machine will significantly improve performance as it eliminates the round trip to the MQTT server.
+
+1. Clone the Cloud enable Altair project to the Virtual machine.
+
+    ```bash
+    cd ~/ && \
+    git clone --depth https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere.git
+    ```
+
+1. Install the Python paho-mqtt library
+
+    ```bash
+     pip3 install paho-mqtt
+    ```
+
+
+## Trouble shooting
+
+The **mosquitto_pub** and **mosquitto_sub** tools are very useful to test the certificates.
+
+1. In the Virtual Machine
+
+    ```bash
+    cd ~/mosquitto_certs
+    ```
+
+    ```bash
+    mosquitto_pub -h <REPLACE_WITH_YOUR_DOMAIN_NAME> -t "test" -m "hello world" -p 8884 --capath . --cafile ca.crt  --cert client.crt --key client.key
+    ```
+
+    You will get an error message if the mosquitto_pub fails. The most likely issue is that the CA Common Name does not match the fully qualified domain name of your Virtual Machine.
+
+### Test your certificates on the Server
 
 ```bash
-sudo apt install mosquitto mosquitto-clients
+mosquitto_pub -h $(hostname) -t "test" -m "hello world" -p 8884 --capath . --cafile ca.crt  --cert client.crt --key client.key
+
+mosquitto_sub -h $(hostname) -t "test" -p 8884 --capath . --cafile ca.crt  --cert client.crt --key client.key
 ```
-
-## Securing the Mosquitto MQTT Broker
-
-The following steps are required to set up certificates to secure the communications between the Altair emulator and the Web Terminal.
-
-
-
-
-
-
-
-
-
-

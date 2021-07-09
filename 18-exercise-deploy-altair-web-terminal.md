@@ -37,7 +37,7 @@ The action will take 2 or 3 minutes to run.
 
 ## Create the Altair Web Terminal settings
 
-1. Still in Visual Studio Code, navigate to the Altair Web Terminal **api** directory.
+1. Still in Visual Studio Code, navigate to the Altair Web Terminal **api** folder.
 1. Right mouse click on the **local.settings.sample.json** file and rename the file to **local.settings.json**.
 1. Open the **local.settings.json** file.
 

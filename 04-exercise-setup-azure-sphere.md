@@ -67,7 +67,7 @@ sudo apt install git
 Install the GNU Arm Embedded Toolchain for Linux
 
 1. Download the [GNU Arm Embedded Toolchain](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads?azure-portal=true). At the time of writing this is *Version 10-2020-q4-major*.
-2. Install the downloaded package. The following installs the toolchain in the /opt directory.
+2. Install the downloaded package. The following installs the toolchain in the /opt folder.
 
     ```bash
     sudo tar -xjvf gcc-arm-none-eabi-10-2020-q4-major-x86_64-linux.tar.bz2 -C /opt
@@ -141,7 +141,7 @@ The Peacock extension allows you to change the color of your Visual Studio Code 
 ## Clone the Altair on Azure Sphere git repository
 
 > [!NOTE]
-> Clone the *Altair projecy* to a directory close to the root directory on your computer. For example, **c:\lab**, or **~/**. The reason is that the Azure Sphere build process uses CMake which can struggle with long path and directory names.
+> Clone the *Altair projecy* to a folder close to the root folder on your computer. For example, **c:\lab**, or **~/**. The reason is that the Azure Sphere build process uses CMake which can struggle with long path and folder names.
 
 ```bash
 git clone --recurse-submodules --depth 1 https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere.git
@@ -151,7 +151,7 @@ git clone --recurse-submodules --depth 1 https://github.com/gloveboxes/Cloud-Ena
 
 The Azure Sphere samples repository includes a tool required for listing Azure IoT Central network endpoints.
 
-Clone this repository into the same directory that you cloned the Azure Sphere Developer Learning Path into.
+Clone this repository into the same folder that you cloned the Azure Sphere Developer Learning Path into.
 
 ```bash
 git clone --depth 1 https://github.com/Azure/azure-sphere-samples.git

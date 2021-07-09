@@ -5,8 +5,8 @@ You can either deploy the prebuilt real time packages to the Azure Sphere or you
 ## Deploying the prebuilt real time packages
 
 1. If you're using Windows, open a Windows **PowerShell command line**. If you're using Linux, open **Terminal**.
-1. Navigate to the directory you cloned the **Cloud-Enabled-Altair-on-Azure-Sphere** repo into.
-1. Navigate to the **AltairRT_imagepackages** directory.
+1. Navigate to the folder you cloned the **Cloud-Enabled-Altair-on-Azure-Sphere** repo into.
+1. Navigate to the **AltairRT_imagepackages** folder.
 1. Deploy the **AltairRT_disk_cache_server.imagepackage** package.
 
    ```bash
