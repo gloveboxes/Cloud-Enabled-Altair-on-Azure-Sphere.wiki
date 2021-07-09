@@ -190,12 +190,13 @@ We need to tell the Mosquitto Broker what ports to listen on and where the certi
 
     ```bash
     sudo sh -c "cat > /etc/mosquitto/conf.d/default.conf" << 'EOL'
-    allow_anonymous false
-    password_file /etc/mosquitto/passwd
+    per_listener_settings true
 
     listener 1883 localhost
+    allow_anonymous true
 
     listener 8884
+    allow_anonymous false
     cafile /etc/mosquitto/ca_certificates/ca.crt
     keyfile /etc/mosquitto/ca_certificates/server.key
     certfile /etc/mosquitto/ca_certificates/server.crt
@@ -204,10 +205,12 @@ We need to tell the Mosquitto Broker what ports to listen on and where the certi
     tls_version tlsv1.2
 
     listener 8091
+    password_file /etc/mosquitto/passwd
+    allow_anonymous false
     protocol websockets
-    certfile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/cert.pem
-    cafile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/chain.pem
-    keyfile /etc/letsencrypt/live/YOUR_DOMAIN_NAME/privkey.pem
+    certfile /etc/letsencrypt/live/mosquitto-broker.australiaeast.cloudapp.azure.com/cert.pem
+    cafile /etc/letsencrypt/live/mosquitto-broker.australiaeast.cloudapp.azure.com/chain.pem
+    keyfile /etc/letsencrypt/live/mosquitto-broker.australiaeast.cloudapp.azure.com/privkey.pem
     EOL
     ```
 
@@ -289,16 +292,45 @@ Running the Python Virtual Disk Server in the Virtual machine will significantly
 1. Clone the Cloud enable Altair project to the Virtual machine.
 
     ```bash
-    cd ~/ && \
-    git clone --depth https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere.git
+    cd ~/ && git clone --depth 1 https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere.git
     ```
 
-1. Install the Python paho-mqtt library
+1. Install the Python paho-mqtt library globally.
 
     ```bash
-     pip3 install paho-mqtt
+    sudo pip3 install paho-mqtt
     ```
 
+### Step 13: Autostart the Virtual Disk Server
+
+    ```
+    sudo chmod 744 ~/Cloud-Enabled-Altair-on-Azure-Sphere/AltairPY_virtual_disk_server/pyvdisk.sh
+    sudo chmod 664 ~/Cloud-Enabled-Altair-on-Azure-Sphere/AltairPY_virtual_disk_server/pyvdisk.service
+    ```
+
+1. Install the Python Virtual Disk Server into the /opt directory.
+
+    ```bash
+    sudo cp -r ~/Cloud-Enabled-Altair-on-Azure-Sphere/AltairPY_virtual_disk_server /opt/pyvdisk
+    ```
+
+1. Install the startup service
+
+    ```bash
+    sudo cp ~/Cloud-Enabled-Altair-on-Azure-Sphere/AltairPY_virtual_disk_server/pyvdisk.service /etc/systemd/system
+    ```
+
+1. Reload units.
+
+    ```bash
+    sudo systemctl daemon-reload
+    ```
+
+1. Start Python Virtual Disk Service
+
+    ```bash
+    sudo systemctl status pyvdisk.service
+    ```
 
 ## Trouble shooting
 

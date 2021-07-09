@@ -1,6 +1,4 @@
 
-
-
 ## Starting CPM
 
 There are a number of ways that you can boot up CP/M depending on your hardware configuration.
@@ -91,8 +89,35 @@ CP/M, originally standing for Control Program/Monitor and later Control Program 
 
 [CP/M Reference Manual](http://www.cpm.z80.de/manuals/cpm22-m.pdf)
 
+## Microsoft BASIC 80
 
-### Word-Master Text Editor
+Microsoft BASIC 80 is also included on the A: drive.
+
+To Start Microsoft Basic, type
+
+```bash
+mbasic B:TEST.BAS
+```
+
+You can save and load files from Basic.
+
+```basic
+save "B:TEST.BAS"
+```
+
+```basic
+load "B:TEST.BAS"
+```
+
+To quit Basic type
+
+```basic
+system
+```
+
+For more information on Microsoft Basic refer to the [Microsoft Basic 80](resources/Microsoft_BASIC-80.pdf?azure-portal=true) reference guide.
+
+## Word-Master Text Editor
 
 The CP/M disk image includes the Word-Master text editor. Word-Master is a character based text editor and you must switch the Web Terminal to **Character Mode**. In Character Mode, the Web Terminal sends each character you type as an individual MQTT message to the Altair emulator, it is not very efficient, but it is required to use Word-Master. 
 
@@ -124,7 +149,7 @@ VIDEO MODE SUMMARY
 
 ```
 
-#### Word-Master key mappings
+### Word-Master key mappings
 
 When the Web Terminal in operating the **Character input mode** the following keyboard mappings will improve your editing experience.
 
