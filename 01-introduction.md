@@ -9,9 +9,9 @@ The traditional approach to IoT microcontroller development is that you are resp
 Azure Sphere is a unique highly secure IoT platform. You focus on your solution, Azure Sphere deals with security, identity, certificates, reporting, tracking emerging attack vectors, mitigating, updating the platform, and application distribution to protect your solutions, customers, and reputations.
 
 Azure Sphere consists of the following components:
--	**Azure Sphere–certified chips** from hardware partners include built-in Microsoft security technology to provide connectivity and a dependable hardware root of trust.
--	**Azure Sphere OS** adds layers of protection and ongoing security updates to create a trustworthy platform for new IoT experiences.
--	**Azure Sphere Security Service** brokers trust for device-to-cloud communication, detects threats and renews device security.
+- **Azure Sphere–certified chips** from hardware partners include built-in Microsoft security technology to provide connectivity and a dependable hardware root of trust.
+- **Azure Sphere OS** adds layers of protection and ongoing security updates to create a trustworthy platform for new IoT experiences.
+- **Azure Sphere Security Service** brokers trust for device-to-cloud communication, detects threats and renews device security.
 
 Together these components implement [The Seven Properties of Highly Secure Devices](https://www.microsoft.com/research/publication/seven-properties-highly-secure-devices).
 
