@@ -1,6 +1,6 @@
-In this unit, we will learn how to customise an IoT Central application for the Altair emulator.
+In this unit, we will learn how to customize an IoT Central application for the Altair emulator.
 
-In the following exercise we will learn how to:
+In the following exercise, we will learn how to:
 
 1. Rename your device.
 1. Customize template properties.

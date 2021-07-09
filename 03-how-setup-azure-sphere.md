@@ -23,4 +23,4 @@ The steps you follow are:
 1. Update the Azure Sphere OS.
 1. Enable app development on the device.
 
-After you complete this unit, the components that you need will be installed and your development environment will be set up to develop Azure Sphere applications.
+After you complete this unit, the components you need will be installed and your development environment will be set up to develop Azure Sphere applications.

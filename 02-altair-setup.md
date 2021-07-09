@@ -24,7 +24,7 @@ An Avnet Azure Sphere Starter Kit Rev 1 with the Mikroe 4x4 key click and 8x8 R 
 
 ### Altair front panel
 
-The Seeed Studio or Avnet with the Altair Front Panel. See Front Panel wiring section in the appendix.
+The Seeed Studio or Avnet with the Altair Front Panel. See the Front Panel wiring section in the appendix.
 
 ![Avnet or Seeed Studio front panel](media/avnet-front-panel.jpg)
 

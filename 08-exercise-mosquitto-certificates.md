@@ -6,9 +6,9 @@ This MQTT sample is going to connect to the [mosquitto.org](https://mosquitto.or
 
 ### Install openssl
 
-For Linux users, you may need to install **openssl** if it is not installed by default. You can install openssl using your Linux distributions package manager. For example, on Ubuntu ```sudo apt-get install openssl```.
+For Linux users, you may need to install **openssl** if it is not installed by default. You can install OpenSSL using your Linux distributions package manager. For example, on Ubuntu ```sudo apt-get install openssl```.
 
-For Windows users either download ```openssl``` from [openssl.org](https://wiki.openssl.org/index.php/Binaries), or use [WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Windows Subsystem for Linux). Depending on the WSL Linux distribution you installed you may need to install **openssl**. You can install openssl using your Linux distribution's package manager. For example, on Ubuntu ```sudo apt-get install openssl```.
+For Windows users either download ```openssl``` from [openssl.org](https://wiki.openssl.org/index.php/Binaries), or use [WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Windows Subsystem for Linux). Depending on the WSL Linux distribution you installed you may need to install **openssl**. You can install OpenSSL using your Linux distribution's package manager. For example, on Ubuntu ```sudo apt-get install openssl```.
 
 ### Download the Mosquitto Certificate Authority certificate
 
@@ -16,9 +16,9 @@ For Windows users either download ```openssl``` from [openssl.org](https://wiki.
 1. Rename the **mosquitto.org.crt** file to **ca.crt**.
 1. Copy the **ca.crt** file to the **AltairHL_emulator\certs** folder.
 
-### Generate the client certificates with openssl
+### Generate the client certificates with OpenSSL
 
-1. Generate a Certificate Signing Request (CSR) using the openssl utility. Generate a private key:
+1. Generate a Certificate Signing Request (CSR) using the OpenSSL utility. Generate a private key:
 
     ```bash
     openssl genrsa -out client.key

@@ -1,8 +1,8 @@
 In this exercise, we'll deploy two real-time applications to your Azure Sphere.
 
-You can either deploy the prebuilt real time packages to the Azure Sphere or you can compile and deploy your own.
+You can either deploy the prebuilt real-time packages to the Azure Sphere or you can compile and deploy your own.
 
-## Deploying the prebuilt real time packages
+## Deploying the prebuilt real-time packages
 
 1. If you're using Windows, open a Windows **PowerShell command line**. If you're using Linux, open **Terminal**.
 1. Navigate to the folder you cloned the **Cloud-Enabled-Altair-on-Azure-Sphere** repo into.
@@ -13,14 +13,14 @@ You can either deploy the prebuilt real time packages to the Azure Sphere or you
    azsphere device sideload deploy --image-package AltairRT_disk_cache_server.imagepackage
    ```
 
-1. Deploy the Environment Monitor  real time application.
+1. Deploy the Environment Monitor  real-time application.
     1. For Avnet starter kits, deploy the **AltairRT_enviromon.avnet.imagepackage** package as it has support for the onboard environment sensors.
 
         ```bash
         azsphere device sideload deploy --image-package AltairRT_enviromon.avnet.imagepackage
         ```
 
-    1. For the Seeed Studio developer kit, deploy the **AltairRT_enviromon.seeed.imagepackage** package. This package generates random enviroment data as there are no onboard sensors.
+    1. For the Seeed Studio developer kit, deploy the **AltairRT_enviromon.seeed.imagepackage** package. This package generates random environment data as there are no onboard sensors.
 
         ```bash
         azsphere device sideload deploy --image-package AltairRT_enviromon.seeed.imagepackage
@@ -28,7 +28,7 @@ You can either deploy the prebuilt real time packages to the Azure Sphere or you
 
 ## Deploy the AltairRT disk cache server project
 
-Alternatively, you can build and deploy the real time applications to the Azure Sphere from Visual Studio Code.
+Alternatively, you can build and deploy the real-time applications to the Azure Sphere from Visual Studio Code.
 
 1. Start Visual Studio Code.
 1. Click **Open folder**.

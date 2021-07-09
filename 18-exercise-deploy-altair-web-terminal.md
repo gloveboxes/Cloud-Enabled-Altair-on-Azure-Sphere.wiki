@@ -37,11 +37,11 @@ The action will take 2 or 3 minutes to run.
 
 ## Create the Altair Web Terminal settings
 
-1. Still in Visual Studio Code, navigate to the Altair Web Terminal **api** folder.
+1. From Visual Studio Code, navigate to the Altair Web Terminal **api** folder.
 1. Right mouse click on the **local.settings.sample.json** file and rename the file to **local.settings.json**.
 1. Open the **local.settings.json** file.
 
-The MQTT Broker configuration is prepopulated to for the **test.mosquitto.org** public MQTT Broker.
+The MQTT Broker configuration is prepopulated for the **test.mosquitto.org** public MQTT Broker.
 
 You need to configure the IoT Central settings using the IoT Central API Token and URL that you saved to notepad.
 
@@ -56,8 +56,8 @@ When completed, your **local.settings.json** file will look similar to the follo
 
 1. Still in Visual Studio Code, press <kbd>F1</kbd>
 1. Type **static local**, and select **Azure Static Web Apps: Upload Local Settings...**.
-1. Select your subsciption.
-1. Select the **Static Web App**. Enter the name your created **AltairWebTerminal**.
+1. Select your subscription.
+1. Select the **Static Web App**. Enter the name you created **AltairWebTerminal**.
 1. Select environment. Enter **Production**.
 
 The setting will then be uploaded.
@@ -78,7 +78,7 @@ The Altair Web Terminal is secure and requires authenticated users so you need t
 > [!div class="mx-imgBorder"]
 > ![The illustration shows an example of the GitHub action running.](media/static_web_app_select.png)
 
-1. Click **Role managament**, followed by **Invite**.
+1. Click **Role management**, followed by **Invite**.
 1. Select your **Authentication provider**.
 1. Enter your **Email address** or **User handle**.
 1. For Role, type **users**.
@@ -87,7 +87,7 @@ The Altair Web Terminal is secure and requires authenticated users so you need t
 
 ## Activate the Invite link
 
-1. If the invite link is for you, then paste the **Invite link** in to your browser address bar.
+1. If the invite link is for you, then paste the **Invite link** into your browser address bar.
 1. You will be asked to authenticate using the email address or user handle.
 1. You will need to grant consent.
 

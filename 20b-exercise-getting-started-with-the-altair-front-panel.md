@@ -10,36 +10,36 @@ The Altair emulator on the Azure Sphere has three possible front panel configura
 
 ### The Virtual Front Panel
 
-To access the Virtual Front panel you must be connected to the Altair emulator via the Web Terminal. 
+To access the Virtual Front panel you must be connected to the Altair emulator via the Web Terminal.
 
-1. From the Web Terminal press <kbd>ctrl+M</kbd> to enter the CPU Monitor.
+1. From the Web Terminal, press <kbd>ctrl+M</kbd> to enter the CPU Monitor.
 1. You can enter binary strings to represent the switches on a real Altair front panel. For example, if you entered *0000000011110000* followed by Enter, then you are setting 12 switches off and 4 switches on.
 1. You can enter Altair control commands as follows:
     * **e** = EXAMINE
     * **en** = EXAMINE NEXT
     * **d** = DEPOSIT
-    * **dn** = DEPOSIT NEXT
+    * **dn** = DEPOSIT
     * **s** = SINGLE STEP
 1. If you wanted to load the three byte [Intel 8080 Jmp](resources/8080asm.pdf?azure-portal=true) at address 0x0100 then you would do the following:
     * Type **100000000** (0x0100) followed by Enter.
-    * Type **e** for EXAMINE, followed by Enter to set the CPU current instruction point to address 0x0100.
+    * Type **e** for EXAMINE, followed by Enter to set the CPU current instruction pointer to address 0x0100.
     * Type **11000011** (The Intel 8080 opcode for Jmp) followed by Enter.
     * Type **d** followed by Enter to DEPOSIT the instruction at address 0x0000.
     * Type **0** followed by Enter to set the high order address for the Jump instruction.
-    * Type **dn** followed by Enter to DEPOSIT NEXT to increment the CPU instruction point to the next address location and deposit the high order byte of the Jmp instruction.
-    * Type **dn** followed by Enter to DEPOSIT NEXT to increment the CPU instruction point to the next address location and deposit the low order byte of the Jmp instruction.
-    
+    * Type **dn** followed by Enter to DEPOSIT NEXT to increment the CPU instruction pointer to the next address location and deposit the high order byte of the Jmp instruction.
+    * Type **dn** followed by Enter to DEPOSIT NEXT to increment the CPU instruction pointer to the next address location and deposit the low order byte of the Jmp instruction.
+
 1. To execute the instructions you entered you would type:
     1. Type **100000000** (0x0100) followed by Enter
     1. Type **e"" followed by Enter to set the CPU instruction pointer to address 0x0100.
     1. Type **s** followed by Enter to SINGLE STEP the CPU.
     1. Type **s** followed by Enter to SINGLE STEP the CPU and you will see the CPU address will now be s0x0000 after executing the jump to address 0x0000.
-    
+
         ```text
         Single step: Address bus: 00000000 00000000 (0x0000), Data bus 11000011 (0xc3), JMP adr          (3 byte instruction)
         ```
 1. To exit CPU Monitor mode press <kbd>ctrl+M</kbd>
-1. Note, you are directly setting memory addresses and you will likely overwrite something importand and crash the Altair emulator, if this happens then just reset and experiment again.
+1. Note, you are directly setting memory addresses and you will likely overwrite something important and crash the Altair emulator, if this happens then just reset the Azure Sphere, and experiment again.
 
 ### The Avnet Click Front Panel (with the MikroE 4x4 key and 8x8 LED panel Click boards)
 
@@ -48,7 +48,7 @@ The [MikroE 4x4 Key Click](https://www.mikroe.com/4x4-key-click) has two modes o
 ### Command Mode
 
 
-In **Command Mode**, the buttons take on the role of the command switches on the Altair. In this mode you have access to CPU STOP, CPU RUN, SINGLE STEP, EXAMINE, EXAMINE NEXT, DEPOSIT, and DEPOSIT NEXT. 
+In **Command Mode**, the buttons take on the role of the command switches on the Altair. In this mode you have access to CPU STOP, CPU RUN, SINGLE STEP, EXAMINE, EXAMINE NEXT, DEPOSIT, and DEPOSIT NEXT.
 
 ![The illustration shows an example of the GitHub action running.](media/altair-command-mode-buttons.png)|
 
@@ -60,7 +60,7 @@ In **Input Mode**, the buttons take on the role of the 16 address/data switches 
 
 ## The 8x8 LED Click layout
 
-The top row of LEDs are the Altair status indicators. In **CPU STOP** mode, the middle row of LEDs displays the 8 bits on the Data Bus, the bottom two rows display the 16 bits set on the Address Bus. In **CPU RUN** mode, the Data and Address bus LEDs are are sampled every 20 milliseconds and are an indicator of activity.
+The top row of LEDs are the Altair status indicators. In **CPU STOP** mode, the middle row of LEDs displays the 8 bits on the Data Bus, the bottom two rows display the 16 bits set on the Address Bus. In **CPU RUN** mode, the Data and Address bus LEDs are sampled every 20 milliseconds and are an indicator of activity.
 
 ![The illustration shows an example of the GitHub action running.](media/altair-click-panel-leds.png)
 

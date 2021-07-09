@@ -2,10 +2,11 @@ Install the following software on your computer.
 
 ## Troubleshooting
 
+1. See the [Troubleshoot Azure Sphere issues](https://docs.microsoft.com/en-us/azure-sphere/install/troubleshoot-installation) article.
 1. If you have trouble connecting to the Azure Sphere over USB be sure to disable any VPNs you might have enabled.
-2. The **TAP-Windows Adapter V9** installed with VPN clients, including OpenVPN client is not compatible with the **TAP-Windows Adapter V9** required and installed by the Azure Sphere SDK. You will need to uninstall the VPN client and reinstall the Azure Sphere SDK for Visual Studio.
-3. Windows Users. If running the IoT Central ShowIoTCentralConfig command fails with a missing library message then delete the folder from ShowIoTCentralConfig from AppData\\Local\\Temp\\.net.
-4. Windows and VS Code users. You must add the Ninja and cmake to the Windows path. To do this, press the Windows key, type ```path```, select **Edit the system environment variables**, click the **Environment Variables** button, double click on **path** in the **User variables for ...** and add the paths for "ninja-win" and "CMake\bin", then click **OK**.
+1. The **TAP-Windows Adapter V9** installed with VPN clients, including the OpenVPN client is not compatible with the **TAP-Windows Adapter V9** required and installed by the Azure Sphere SDK. You will need to uninstall the VPN client and reinstall the Azure Sphere SDK for Visual Studio.
+1. Windows Users. If running the IoT Central ShowIoTCentralConfig command fails with a missing library message then delete the folder from ShowIoTCentralConfig from AppData\\Local\\Temp\\.net.
+1. Windows and VS Code users. You must add the Ninja and cmake to the Windows path. To do this, press the Windows key, type ```path```, select **Edit the system environment variables**, click the **Environment Variables** button, double click on **path** in the **User variables for ...** and add the paths for "ninja-win" and "CMake\bin", then click **OK**.
 
 ## Azure Sphere SDK version
 
@@ -66,7 +67,7 @@ sudo apt install git
 
 Install the GNU Arm Embedded Toolchain for Linux
 
-1. Download the [GNU Arm Embedded Toolchain](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads?azure-portal=true). At the time of writing this is *Version 10-2020-q4-major*.
+1. Download the [GNU Arm Embedded Toolchain](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads?azure-portal=true). At the time of writting, this is *Version 10-2020-q4-major*.
 2. Install the downloaded package. The following installs the toolchain in the /opt folder.
 
     ```bash
@@ -88,7 +89,7 @@ Install the GNU Arm Embedded Toolchain for Linux
 
 ## Recommended Visual Studio Code Extension
 
-The Peacock extension allows you to change the color of your Visual Studio Code workspace. The Peacock extension is useful when you have multiple instances of Visual Studio Code open. In one of the exercises an instance of Visual Studio Code will be attached to the real-time core, and another instance will be attached to the high-level application core.
+The Peacock extension allows you to change the color of your Visual Studio Code workspace. The Peacock extension is useful when you have multiple instances of Visual Studio Code open. In one of the exercises, an instance of Visual Studio Code will be attached to the real-time core, and another instance will be attached to the high-level application core.
 
    1. Open Extensions sideBar panel in Visual Studio Code
       - Or choose the menu options for View → Extensions
@@ -141,7 +142,7 @@ The Peacock extension allows you to change the color of your Visual Studio Code 
 ## Clone the Altair on Azure Sphere git repository
 
 > [!NOTE]
-> Clone the *Altair projecy* to a folder close to the root folder on your computer. For example, **c:\lab**, or **~/**. The reason is that the Azure Sphere build process uses CMake which can struggle with long path and folder names.
+> Clone the *Altair project* to a folder close to the root folder on your computer. For example, **c:\lab**, or **~/**. The reason is that the Azure Sphere build process uses CMake which can struggle with long path and folder names.
 
 ```bash
 git clone --recurse-submodules --depth 1 https://github.com/gloveboxes/Cloud-Enabled-Altair-on-Azure-Sphere.git

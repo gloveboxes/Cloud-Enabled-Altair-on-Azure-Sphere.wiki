@@ -1,7 +1,7 @@
 
 ## Starting CPM
 
-There are a number of ways that you can boot up CP/M depending on your hardware configuration.
+There are several ways that you can boot up CP/M depending on your hardware configuration.
 
 When the Altair emulator starts it loads Altair 8k Basic at address 0x0000 and the diskette loader at address 0xff00 HEX (111111110000000 Binary). 
 
@@ -27,7 +27,7 @@ A>
 
 ### From the Web Terminal and the CPU Monitor
 
-1. press <kbd>Ctrl+M</kbd> to enter CPU Monitor Mode.
+1. Press <kbd>Ctrl+M</kbd> to enter CPU Monitor Mode.
 1. Type 1111111100000000 followed by Enter
 1. Type **e** (for EXAMIME) followed by Enter
 1. press <kbd>Ctrl+M</kbd> to exit CPU Monitor Mode.
@@ -81,9 +81,9 @@ A>
 
 ## A bit about CP/M
 
-This is quick introduction to CP/M from the [CP/M Wikipedia article](https://en.wikipedia.org/wiki/CP/M).
+This is a quick introduction to CP/M from the [CP/M Wikipedia article](https://en.wikipedia.org/wiki/CP/M).
 
-CP/M, originally standing for Control Program/Monitor and later Control Program for Microcomputers,is a mass-market operating system created in 1974 for Intel 8080/85-based microcomputers by Gary Kildall of Digital Research, Inc. Initially confined to single-tasking on 8-bit processors and no more than 64 kilobytes of memory, later versions of CP/M added multi-user variations and were migrated to 16-bit processors.
+CP/M, originally standing for Control Program/Monitor and later Control Program for Microcomputers, is a mass-market operating system created in 1974 for Intel 8080/85-based microcomputers by Gary Kildall of Digital Research, Inc. Initially confined to single-tasking on 8-bit processors and no more than 64 kilobytes of memory, later versions of CP/M added multi-user variations and were migrated to 16-bit processors.
 
 ### CP/M Reference Manual
 
@@ -119,7 +119,7 @@ For more information on Microsoft Basic refer to the [Microsoft Basic 80](resour
 
 ## Word-Master Text Editor
 
-The CP/M disk image includes the Word-Master text editor. Word-Master is a character based text editor and you must switch the Web Terminal to **Character Mode**. In Character Mode, the Web Terminal sends each character you type as an individual MQTT message to the Altair emulator, it is not very efficient, but it is required to use Word-Master. 
+The CP/M disk image includes the Word-Master text editor. Word-Master is a character-based text editor and you must switch the Web Terminal to **Character Mode**. In Character Mode, the Web Terminal sends each character you type as an individual MQTT message to the Altair emulator, it is not very efficient, but it is required to use Word-Master. 
 
 To toggle between **Line input mode** and **Character input mode** press <kbd>ctrl+L</kbd>. When you have finished using Word-Master switch back to **Line input mode** as the Web Terminal communications over MQTT in "Line input mode" is much more efficient. 
 
@@ -151,7 +151,7 @@ VIDEO MODE SUMMARY
 
 ### Word-Master key mappings
 
-When the Web Terminal in operating the **Character input mode** the following keyboard mappings will improve your editing experience.
+When the Web Terminal is operating the **Character input mode** the following keyboard mappings will improve your editing experience.
 
 ```text
 Keyboard                Word-Master Ctrl Sequence
@@ -236,6 +236,6 @@ a:clink hw
 b:hw
 ```
 
-### Step 5: Stop the hw application running
+### Step 5: Stop the hw application executing
 
 To stop the application press <kbd>ctrl+c</kbd>

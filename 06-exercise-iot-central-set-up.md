@@ -63,7 +63,7 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 1. Click **+ Manage primary**.
 
-2. Click the folder icon next to the **Primary** box and navigate to the folder where you downloaded the certificate. If you don't see the .cer file in the list, make sure that the view filter is set to **All files (*)**. Select the certificate and then click the gear icon next to the **Primary** box.
+2. Click the folder icon next to the **Primary** box and navigate to the folder where you downloaded the certificate. If you don't see the .cer file in the list, ensure the view filter is set to **All files (*)**. Select the certificate and then click the gear icon next to the **Primary** box.
 
 3. The **Primary Certificate** dialog box appears. The **Subject** and **Thumbprint** fields contain information about the current Azure Sphere tenant and primary root certificate.
 
@@ -103,4 +103,4 @@ In this exercise, we'll build a high-level Azure Sphere application that connect
 
 4. Click **Save**.
 
-After you complete these steps, any device that is claimed into your Azure Sphere tenant will automatically be enrolled in your Azure IoT Central application when it first connects.
+After you complete these steps, any device claimed into your Azure Sphere tenant will automatically be enrolled in your Azure IoT Central application when it first connects.

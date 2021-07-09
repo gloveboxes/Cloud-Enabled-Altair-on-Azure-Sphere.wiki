@@ -1,4 +1,4 @@
-In this unit you will learn how the cloud-enabled Altair on Azure Sphere connects to the Web Terminal.
+In this unit, you will learn how the cloud-enabled Altair on Azure Sphere connects to the Web Terminal.
 
 ## Understanding the Altair on Azure Sphere communications architecture
 
