@@ -69,6 +69,12 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 
 ### Step 5: Configure Ubuntu
 
+1. Get the latest version of the Mosquitto MQTT Broker
+
+    ```bash
+    sudo apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
+    ```
+
 1. Apply any OS updates.
 
     ```bash
