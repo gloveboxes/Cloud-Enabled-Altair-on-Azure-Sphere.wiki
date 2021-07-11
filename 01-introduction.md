@@ -2,6 +2,8 @@
 
 The Altair 8800 is considered to be the computer that kick-started the Personal Computer revolution. You can learn more about the Altair at https://en.wikipedia.org/wiki/Altair_8800. This Learn Module brings the Altair 8800 to the Azure Sphere.
 
+## Project purpose
+
 ## Introduction to Azure Sphere
 
 The traditional approach to IoT microcontroller development is that you are responsible for integrating and maintaining all the bits of a solution. This includes the communications stack, security, authentication, certificates, identity, encryption libraries, update processes, your solution, and more. Not only are you a solution domain expert, but you are now responsible for tracking new and emerging security threats, mitigating, and updating to protect IoT devices.
@@ -26,3 +28,17 @@ It integrates with Azure Services - IoT Central, Static Web Apps, and Azure VM f
 Three apps are running on the Azure Sphere - one on each Cortex core. Running on the Cortex A7 is the Altair emulator, plus communications stack (MQTT and Azure IoT C SDK). One of the Cortex M4 runs a Least Recently Used virtual disk cache, and on the second M4 core an environment sensor app is running.
 
 ![Azure Sphere end-to-end](media/altair-on-azure-sphere-architecture.png)
+
+## Acknowledgments
+
+### Altair Open Source community
+
+### Mikroelektronika
+
+### Daniel Karling
+
+### WolfSSL
+
+### Mike Hall
+
+### Dave Glover
