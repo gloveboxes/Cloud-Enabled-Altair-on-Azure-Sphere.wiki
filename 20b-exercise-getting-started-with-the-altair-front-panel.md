@@ -25,9 +25,9 @@ To access the Virtual Front panel you must be connected to the Altair emulator v
     * Type **e** for EXAMINE, followed by Enter to set the CPU current instruction pointer to address 0x0100.
     * Type **11000011** (The Intel 8080 opcode for Jmp) followed by Enter.
     * Type **d** followed by Enter to DEPOSIT the instruction at address 0x0000.
-    * Type **0** followed by Enter to set the high order address for the Jump instruction.
+    * Type **0** followed by Enter to set the **low** order address for the Jump instruction.
     * Type **dn** followed by Enter to DEPOSIT NEXT to increment the CPU instruction pointer to the next address location and deposit the high order byte of the Jmp instruction.
-    * Type **dn** followed by Enter to DEPOSIT NEXT to increment the CPU instruction pointer to the next address location and deposit the low order byte of the Jmp instruction.
+    * Type **dn** followed by Enter to DEPOSIT NEXT to increment the CPU instruction pointer to the next address location and deposit the **high** order byte of the Jmp instruction.
 
 1. To execute the instructions you entered you would type:
     1. Type **100000000** (0x0100) followed by Enter
@@ -38,6 +38,7 @@ To access the Virtual Front panel you must be connected to the Altair emulator v
         ```text
         Single step: Address bus: 00000000 00000000 (0x0000), Data bus 11000011 (0xc3), JMP adr          (3 byte instruction)
         ```
+
 1. To exit CPU Monitor mode press <kbd>ctrl+M</kbd>
 1. Note, you are directly setting memory addresses and you will likely overwrite something important and crash the Altair emulator, if this happens then just reset the Azure Sphere, and experiment again.
 
@@ -46,7 +47,6 @@ To access the Virtual Front panel you must be connected to the Altair emulator v
 The [MikroE 4x4 Key Click](https://www.mikroe.com/4x4-key-click) has two modes of operation, command mode, and input mode. The modes are selected by pressing **Button B** on the Avnet Azure Sphere starter kit. When you change modes the [MikroE 8x8 R LED Click](https://www.mikroe.com/8x8-r-click) will briefly display **C** or **I**.
 
 ### Command Mode
-
 
 In **Command Mode**, the buttons take on the role of the command switches on the Altair. In this mode you have access to CPU STOP, CPU RUN, SINGLE STEP, EXAMINE, EXAMINE NEXT, DEPOSIT, and DEPOSIT NEXT.
 
@@ -86,8 +86,8 @@ Follow along:
 1. Press **Button B** on the Avnet Stater kit to switch to **Input** mode.
 1. Press buttons **7**, **6**, **2**, and **1** to turn off the switches set in the previous step
 1. Press **Button B** on the Avnet Stater kit to switch to **Command** mode.
-1. Press **DEPOSIT NEXT** to deposit zero into the **high** order jump address
-1. Press **DEPOSIT NEXT** again to deposit zero into the **low** order jump address
+1. Press **DEPOSIT NEXT** to deposit zero into the **low** order jump address
+1. Press **DEPOSIT NEXT** again to deposit zero into the **high** order jump address
 
 Set the CPU Instruction pointer to 0x0100
 
@@ -129,8 +129,8 @@ Follow along:
 1. Set address/data bus switches 7, 6, 1 and 0 on (moved to the up position). This is the Intel 8080 jmp instruction.
 1. Flick the **DEPOSIT** switch.
 1. Turn off all address/data bus switches.
-1. Flick the **DEPOSIT NEXT** switch to load zero into the **high** order jump address
-1. Flick the **DEPOSIT NEXT** switch again to load zero into the **low** order jump address
+1. Flick the **DEPOSIT NEXT** switch to load zero into the **low** order jump address
+1. Flick the **DEPOSIT NEXT** switch again to load zero into the **high** order jump address
 
 Set the CPU Instruction pointer to 0x0100
 
