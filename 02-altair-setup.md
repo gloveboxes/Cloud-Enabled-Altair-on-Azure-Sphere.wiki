@@ -32,7 +32,9 @@ An Avnet Azure Sphere Starter Kit Rev 1 and Rev 2 with the MikroE Altair 8800 Re
 
 The Seeed Studio or Avnet with the Altair Front Panel. See the Front Panel wiring section in the appendix.
 
-![Avnet or Seeed Studio front panel](media/avnet-front-panel.jpg)
+![Avnet or Seeed Studio front panel](media/avnet-with-front-panel.png)
+
+![Avnet or Seeed Studio front panel](media/altair-front-panel.png)
 
 #### Front panel wiring
 
