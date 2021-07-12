@@ -22,11 +22,11 @@ An Avnet Azure Sphere Starter Kit Rev 1 with the Mikroe 4x4 key click and 8x8 R 
 
 ![Avnet Azure Sphere with Mikroe Click panel ](media/altair-8800-with-4x4-8x8-clicks.png)
 
-### Avnet Azure Sphere plus the MikroE Altair 8800 Retro Click panel
+### Avnet Azure Sphere plus MikroE Altair 8800 Retro Click
 
 An Avnet Azure Sphere Starter Kit Rev 1 and Rev 2 with the MikroE Altair 8800 Retro Click (Available soon).
 
-![Avnet Azure Sphere with Mikroe Click panel ](media/altair-8800-retro-click.png)
+![Avnet Azure Sphere plus Mikroe Click panel ](media/altair-8800-retro-click.png)
 
 ### Altair front panel
 
