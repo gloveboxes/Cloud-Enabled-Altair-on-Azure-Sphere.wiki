@@ -12,8 +12,6 @@ We will set up certificates for MQTT over TLS, and the easiest and free way is t
 2. Certificate tools.
 3. Let's Encrypt support.
 
-You can download the Mosquitto MQTT Broker from the [Mosquitto download page](https://mosquitto.org/download/)
-
 ## Installing on Linux
 
 Installing the Mosquitto MQTT Broker on Linux is the easiest option as most package managers have the latest builds included.
@@ -28,9 +26,10 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 
 1. Open the Azure Portal. From the main **burger menu**, select **create a resource**.
 1. Search for **Virtual machine**, and click create.
-1. Create a resource group, name your virtual machine, select location, the image **Ubuntu Server 20.04 LTS Gen 1**, and set the size to **Standard_B1ls - 1 vcpu, 0.5 GIB memory**, select **SSH public key**
-1. Click **Next: Disks >** and select **Standard HDD**.
-1. Click **Review + create**
+1. Create a resource group, name your virtual machine, select location, the image **Ubuntu Server 20.04 LTS Gen 1**, and set the size to **Standard_B1ls - 1 vcpu, 0.5 GIB memory**, select **SSH public key**.
+1. Click **Next: Disks >** and select **Standard HDD** or **Standard SSD LRS**.
+1. Click **Review + create**.
+1. Click **Create**.
 1. Download the SSH private key and store in your ~/.shh folder.
 1. It takes about a minute to deploy the Virtual Machine.
 
@@ -38,6 +37,7 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 
 1. Click **Go to resource**.
 1. Click DNS name **Not configured** and set up the DNS name and set the desired **idle timeout**.
+1. Recommend increasing the idle timeout.
 1. Click **Save**.
 1. Click your browser **back** button to return to the Virtual Machine **Overview** blade.
 1. Copy the DNS name to notepad as you will need this name when configuring certificates.
@@ -45,9 +45,9 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 
     | Destination Port  | Protocol     | Name   | Priority  | Description     |
     | --- | --- | --- | --- | --- |
-    |  80     | TCP    | Port_80     | 320 | Let's Encrypt certificate renewal |
-    |  8884   |  TCP   | Port_8884   | 321 | MQTT, encrypted, client certificate required  |
-    |  8091   |  TCP   | Port_8091   | 322 | MQTT over WebSockets, encrypted, authenticated   |
+    |  80     | TCP    | Port_80     | 310 | Let's Encrypt certificate renewal |
+    |  8884   |  TCP   | Port_8884   | 311 | MQTT, encrypted, client certificate required  |
+    |  8091   |  TCP   | Port_8091   | 312 | MQTT over WebSockets, encrypted, authenticated   |
 
 ### Step 3: Enable Just-in-time access
 
@@ -69,22 +69,17 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 
 ### Step 5: Configure Ubuntu
 
-1. Get the latest version of the Mosquitto MQTT Broker
-
-    ```bash
-    sudo apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
-    ```
-
 1. Apply any OS updates.
 
     ```bash
-    sudo apt update && sudo apt -y upgrade && sudo pip3 install paho-mqtt
+    sudo apt update && sudo apt -y upgrade
     ```
 
 1. Install the required software
 
     ```bash
-    sudo apt install -y mosquitto mosquitto-clients python3-pip
+    sudo apt install -y mosquitto mosquitto-clients python3-pip && \
+    sudo pip3 install paho-mqtt
     ```
 
 ### Step 6: Secure the Mosquitto MQTT Broker
