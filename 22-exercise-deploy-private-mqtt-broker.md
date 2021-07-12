@@ -26,7 +26,7 @@ The following article is a great guide to installing an [Ubuntu Server on Azure]
 
 1. Open the Azure Portal. From the main **burger menu**, select **create a resource**.
 1. Search for **Virtual machine**, and click create.
-1. Create a resource group, name your virtual machine, select location, the image **Ubuntu Server 20.04 LTS Gen 1**, and set the size to **Standard_B1ls - 1 vcpu, 0.5 GIB memory**, select **SSH public key**.
+1. Create a resource group, name your virtual machine, select location, the image **Ubuntu Server 20.04 LTS Gen 1**, and set the size to **Standard_B1ls - 1 vcpu, 0.5 GIB memory**, select **SSH public key**, name your **key pair** the same as your Virtual machine name.
 1. Click **Next: Disks >** and select **Standard HDD** or **Standard SSD LRS**.
 1. Click **Review + create**.
 1. Click **Create**.
@@ -257,6 +257,7 @@ A useful troubleshooting tip for the Mosquitto Broker is to start up in interact
     1. Select your subscription.
     1. Select the **Static Web App**. Enter the name your created **AltairWebTerminal**.
     1. Select environment. Enter **Production**.
+    1. You will be prompted to overwrite existing settings. Confirm **Yes to all**.
 
     The setting will then be uploaded.
 
@@ -279,7 +280,7 @@ A useful troubleshooting tip for the Mosquitto Broker is to start up in interact
 We need to update the Altair emulator to connect to our new and secured Mosquitto MQTT Broker.
 
 1. Copy the new CA and Client certificates to the Altair emulator certs folder. The easiest way is from the file explorer. Navigate to the certs folder and open a new Terminal/Powershell window.
-1. From the terminal window, we will run the **scp* to copy the certificates from our Mosquitto Virtual Machine to the certs folder. The following command assumes you copied your Virtual Machine private key to the ~/.ssh folder.
+1. From the terminal window, we will run the **scp** to copy the certificates from our Mosquitto Virtual Machine to the certs folder. The following command assumes you copied your Virtual Machine private key to the ~/.ssh folder.
 
     ```bash
     scp -i ~/.ssh/<your_private_key>.pem <username>@<host_dns_name>:~/mosquitto_certs/* .
@@ -290,7 +291,7 @@ We need to update the Altair emulator to connect to our new and secured Mosquitt
     ```cmake
     add_compile_definitions(ALTAIR_MQTT_HOST="REPLACE_WITH_YOUR_VIRTIAL_MACHINE_DNS_NAME")    ```
 
-1. Add your Virtual Machine domain name to the app_manifest.json AllowedConnections section. You should remove the existing entry for test.mosquitto.org as you will no longer be using that endpoint.
+1. Update the **app_manifest.json AllowedConnections** section the the new Virtual Machine domain name. You should remove the existing entry for test.mosquitto.org as you will no longer be using that endpoint.
 1. Redeploy the Altair emulator to the Azure Sphere.
 1. Check the Web Terminal, you should see the Altair emulator prompt to enter **MEMORY SIZE**.
 1. Check the output from the Mosquitto Broker running in interactive mode. It should look similar to the following.
